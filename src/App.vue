@@ -7,7 +7,7 @@ import SpiritCommandTerminal from './components/SpiritCommandTerminal.vue'
 import { portfolioData } from './data/portfolio'
 
 type InterfaceMode = 'gui' | 'terminal'
-type Stage = 'legacy-boot' | 'boot' | 'select' | 'ready'
+type Stage = 'legacy-boot' | 'boot' | 'ready'
 
 const STORAGE_MODE_KEY = 'sofrecogitator.interface.mode'
 const STORAGE_BOOT_KEY = 'sofrecogitator.boot.completed'
@@ -30,12 +30,11 @@ const bootScript = [
   '> COGITATOR NETWORK: CONNECTED',
   '',
   'SYSTEM READY',
-  '',
-  'SELECT INTERFACE PROTOCOL',
 ]
 
 const isTerminalMode = computed(() => stage.value === 'ready' && mode.value === 'terminal')
-const showMobileSwitchBar = computed(() => stage.value === 'ready' && mode.value === 'gui' && isMobile.value)
+const canUseTerminalMode = computed(() => !isMobile.value)
+const showMobileSwitchBar = computed(() => false)
 
 const updateIsMobile = () => {
   isMobile.value = window.matchMedia('(max-width: 720px)').matches
@@ -44,12 +43,6 @@ const updateIsMobile = () => {
 const persistMode = (value: InterfaceMode) => {
   localStorage.setItem(STORAGE_MODE_KEY, value)
   localStorage.setItem(STORAGE_BOOT_KEY, 'true')
-}
-
-const selectMode = (value: InterfaceMode) => {
-  mode.value = value
-  persistMode(value)
-  stage.value = 'ready'
 }
 
 const runBootSequence = () => {
@@ -67,7 +60,8 @@ const runBootSequence = () => {
             return
           }
 
-          stage.value = 'select'
+          mode.value = 'gui'
+          stage.value = 'ready'
         }, 220)
       }
     }, index * 110)
@@ -79,6 +73,13 @@ const handleLegacyBootComplete = () => {
 }
 
 const switchToTerminal = () => {
+  if (isMobile.value) {
+    mode.value = 'gui'
+    persistMode('gui')
+    stage.value = 'ready'
+    return
+  }
+
   mode.value = 'terminal'
   persistMode('terminal')
   stage.value = 'ready'
@@ -91,6 +92,11 @@ const switchToGui = () => {
 }
 
 const handleSpiritCommandRequest = () => {
+  if (!canUseTerminalMode.value) {
+    switchToGui()
+    return
+  }
+
   switchToTerminal()
 }
 
@@ -116,8 +122,12 @@ onMounted(() => {
   window.addEventListener('reset-interface-protocol', handleResetInterfaceRequest)
   const saved = localStorage.getItem(STORAGE_MODE_KEY)
 
-  if (saved === 'terminal' || saved === 'gui') {
-    savedMode.value = saved
+  if (saved === 'gui') {
+    savedMode.value = 'gui'
+  }
+
+  if (saved === 'terminal' && !isMobile.value) {
+    savedMode.value = 'terminal'
   }
 })
 
@@ -137,32 +147,12 @@ onUnmounted(() => {
       <pre class="os-boot__text">{{ bootLines.join('\n') }}</pre>
     </section>
 
-    <section v-else-if="stage === 'select'" class="os-select" aria-label="Interface protocol selector">
-      <article class="os-select__panel">
-        <pre class="os-select__frame">╔══════════════════════════════════════════════════════════╗
-║                  INTERFACE PROTOCOL                     ║
-╠══════════════════════════════════════════════════════════╣
-║                                                          ║
-║ [01] MECHANICUS INTERFACE                               ║
-║      Graphical Cogitator interface                      ║
-║                                                          ║
-║ [02] SPIRIT COMMAND // COGITUS                          ║
-║      Direct terminal access                             ║
-║                                                          ║
-╚══════════════════════════════════════════════════════════╝</pre>
-
-        <div class="os-select__actions">
-          <button type="button" @click="selectMode('gui')">[01] MECHANICUS INTERFACE</button>
-          <button type="button" @click="selectMode('terminal')">[02] SPIRIT COMMAND // COGITUS</button>
-        </div>
-      </article>
-    </section>
-
     <template v-else>
       <SpiritCommandTerminal v-if="isTerminalMode" :portfolio="portfolioData" @switch-gui="switchToGui" />
 
       <div v-else class="os-gui-wrap">
         <button
+          v-if="!isMobile"
           type="button"
           class="os-spirit-button"
           aria-label="Enter Spirit Command terminal mode"

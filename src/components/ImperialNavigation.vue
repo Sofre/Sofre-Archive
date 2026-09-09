@@ -11,6 +11,11 @@ const props = defineProps<{
 const active = ref('hero')
 const mobileOpen = ref(false)
 const mobileSystemControlOpen = ref(false)
+const isMobile = ref(false)
+
+const updateIsMobile = () => {
+  isMobile.value = window.matchMedia('(max-width: 720px)').matches
+}
 
 const updateActiveSection = () => {
   const viewportCenter = window.innerHeight * 0.38
@@ -47,6 +52,11 @@ const scrollToSection = (id: string) => {
 }
 
 const openSpiritCommand = () => {
+  if (isMobile.value) {
+    mobileSystemControlOpen.value = false
+    return
+  }
+
   window.dispatchEvent(new CustomEvent('open-spirit-command'))
   mobileSystemControlOpen.value = false
 }
@@ -63,14 +73,17 @@ const resetInterface = () => {
 }
 
 onMounted(() => {
+  updateIsMobile()
   updateActiveSection()
   window.addEventListener('scroll', updateActiveSection, { passive: true })
   window.addEventListener('resize', updateActiveSection)
+  window.addEventListener('resize', updateIsMobile)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', updateActiveSection)
   window.removeEventListener('resize', updateActiveSection)
+  window.removeEventListener('resize', updateIsMobile)
 })
 </script>
 
@@ -79,6 +92,7 @@ onUnmounted(() => {
     <div class="imperial-nav__bar">
       <p class="imperial-nav__sigil">IMPERIUM ARCHIVE</p>
       <button
+        v-if="!isMobile"
         class="imperial-nav__spirit"
         type="button"
         aria-label="Enter Spirit Command terminal mode"
@@ -113,7 +127,7 @@ onUnmounted(() => {
       <button type="button" class="imperial-nav__system-item" @click="setMechanicusInterface">
         MECHANICUS INTERFACE
       </button>
-      <button type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
+      <button v-if="!isMobile" type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
         SPIRIT COMMAND
       </button>
       <button type="button" class="imperial-nav__system-item" @click="mobileSystemControlOpen = false">
