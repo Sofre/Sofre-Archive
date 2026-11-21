@@ -11,10 +11,10 @@ import WargearSection from '../components/WargearSection.vue'
 import DeploymentSection from '../components/DeploymentSection.vue'
 import ResearchArchive from '../components/ResearchArchive.vue'
 import TransmissionPanel from '../components/TransmissionPanel.vue'
+import PortraitModel from '../components/PortraitModel.vue'
 import { useArchiveBoot } from '../composables/useArchiveBoot'
 import { useParallax } from '../composables/useParallax'
 import { useScrollAnimation } from '../composables/useScrollAnimation'
-import mePortrait from '../assets/me.png'
 
 const route = useRoute()
 const { isBootVisible, completeBoot } = useArchiveBoot()
@@ -191,7 +191,7 @@ useScrollAnimation('.reveal')
         <div class="hero__status-layout">
           <SystemStatus />
           <figure class="hero__portrait" aria-label="Dushko Sofronievski portrait">
-            <img :src="mePortrait" alt="Portrait of Dushko Sofronievski" loading="eager" decoding="async" />
+            <PortraitModel />
           </figure>
         </div>
       </section>

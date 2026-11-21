@@ -359,7 +359,7 @@ main {
 .hero__status-layout {
   margin-top: 1rem;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 0.85fr 1.15fr;
   gap: 1rem;
   align-items: stretch;
 }
@@ -403,7 +403,7 @@ main {
 
 .hero__portrait {
   margin: 0;
-  min-height: 250px;
+  min-height: 420px;
   border: var(--line-strong);
   padding: 0.65rem;
   background:
@@ -435,13 +435,34 @@ main {
   border-top: none;
 }
 
-.hero__portrait img {
+.hero__portrait canvas,
+.portrait-model {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border: var(--line);
+}
+
+.portrait-model {
+  position: relative;
+  min-height: 404px;
+  overflow: hidden;
   filter: saturate(0.88) contrast(1.04);
+}
+
+.portrait-model canvas {
+  border: 0;
+}
+
+.portrait-model__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: var(--font-tech);
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
 }
 
 .system-status {
@@ -1671,6 +1692,11 @@ main {
   .research__layout,
   .research__graph {
     grid-template-columns: 1fr;
+  }
+
+  .hero__portrait,
+  .portrait-model {
+    min-height: 360px;
   }
 
   .service-timeline__line {
