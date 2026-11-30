@@ -234,7 +234,7 @@ onUnmounted(() => {
         <header class="deployment-archive__header">
           <div class="deployment-archive__title">
             <p class="deployment-archive__overline">+++ PROJECT SPACE ACCESS GRANTED +++</p>
-              <h2 id="deployment-archive-title">PROJECT SPACE</h2>
+            <h2 id="deployment-archive-title">DEPLOYED PROJECTS</h2>
             <p>ACTIVE PROJECT REGISTRY</p>
           </div>
           <div class="deployment-archive__header-actions">
@@ -277,7 +277,6 @@ onUnmounted(() => {
               <span class="deployment-record__identity">
                 <span class="deployment-record__serial">DEP-{{ project.id.padStart(3, '0') }} // {{ project.category || 'CATEGORY NOT RECORDED' }}</span>
                 <strong>{{ project.name }}</strong>
-                <span class="deployment-record__description">{{ project.description || 'Description not recorded.' }}</span>
               </span>
               <DeploymentStatus :health="healthById[project.id]" :loading="isChecking" />
             </button>

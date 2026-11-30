@@ -58,6 +58,10 @@ function safeExternalUrl(value: string | undefined) {
         <dt>DEPLOYMENT SITE</dt>
         <dd>{{ project.deploymentSite || 'NOT RECORDED' }}</dd>
       </div>
+      <div>
+        <dt>SEO CONFIGURED</dt>
+        <dd>{{ project.seoConfigured ? 'TRUE' : 'FALSE' }}</dd>
+      </div>
     </dl>
 
     <footer class="deployment-dossier__actions">

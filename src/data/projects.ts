@@ -133,7 +133,7 @@ export const deployments: Deployment[] = [
       'Structured research and experience sections',
     ],
     links: [
-      { label: 'Live Project', url: 'https://sofre-archive.vercel.app/' },
+      { label: 'Live Project', url: 'https://sofre.space/' },
       { label: 'GitHub Repository', url: 'https://github.com/Sofre/Sofre-Archive' },
     ],
     note: 'Deployed through Vercel with a public GitHub repository.',
@@ -187,8 +187,8 @@ export type LiveDeployment = {
   id: string
   name: string
   url: string
+  seoConfigured: boolean
   category?: string
-  description?: string
   missionBrief?: string
   technologies?: string[]
   deploymentDate?: string
@@ -201,7 +201,8 @@ export const liveDeployments: LiveDeployment[] = [
   {
     id: '001',
     name: 'Sofre Space',
-    url: 'https://sofre-archive.vercel.app/',
+    url: 'https://sofre.space/',
+    seoConfigured: true,
     repositoryUrl: 'https://github.com/Sofre/Sofre-Archive',
     deploymentSite: 'Vercel',
     sslStatus: 'Valid HTTPS',
@@ -210,6 +211,7 @@ export const liveDeployments: LiveDeployment[] = [
     id: '002',
     name: 'Meerkat Leaderboard',
     url: 'https://meerkat-leaderboard.vercel.app/',
+    seoConfigured: false,
     deploymentSite: 'Vercel',
     sslStatus: 'Valid HTTPS',
   },
@@ -217,6 +219,7 @@ export const liveDeployments: LiveDeployment[] = [
     id: '003',
     name: 'Buba Club MKD',
     url: 'https://bubaklubmkd.mk/',
+    seoConfigured: true,
     repositoryUrl: 'https://github.com/Sofre/buba-club-mkd',
     deploymentSite: 'Technical NDA',
     sslStatus: 'Valid HTTPS',

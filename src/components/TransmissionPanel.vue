@@ -24,6 +24,14 @@ import { portfolioData } from '../data/portfolio'
         <Network :size="20" aria-hidden="true" />
         <span><small>LINKEDIN</small><strong>Dushko Sofronievski</strong></span>
       </a>
+      <a class="transmission__contact" :href="portfolioData.contact.facebook" target="_blank" rel="noreferrer noopener">
+        <Link2 :size="20" aria-hidden="true" />
+        <span><small>FACEBOOK</small><strong>Dushko Sofronievski</strong></span>
+      </a>
+      <a class="transmission__contact" :href="portfolioData.contact.instagram" target="_blank" rel="noreferrer noopener">
+        <Link2 :size="20" aria-hidden="true" />
+        <span><small>INSTAGRAM</small><strong>@dukisofronievski</strong></span>
+      </a>
     </nav>
   </section>
 </template>

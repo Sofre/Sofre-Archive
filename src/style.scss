@@ -2139,16 +2139,6 @@ main {
   text-overflow: ellipsis;
 }
 
-.deployment-record__description {
-  display: -webkit-box;
-  overflow: hidden;
-  color: #a7a49d;
-  font-size: 0.72rem;
-  line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
 .deployment-status {
   display: inline-flex;
   flex: 0 0 auto;

@@ -58,7 +58,9 @@ export const portfolioData = {
   contact: {
     email: 'dukisofronievski@gmail.com',
     github: 'https://github.com/Sofre',
-    linkedin: 'https://www.linkedin.com/in/dushko-sofronievski-19044021b',
+    linkedin: 'https://www.linkedin.com/in/dushko-sofronievski-19044021b/',
+    facebook: 'https://www.facebook.com/dusko.sofronievski',
+    instagram: 'https://www.instagram.com/dukisofronievski/',
     cv: '#',
   },
   experience: serviceHistory,

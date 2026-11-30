@@ -123,10 +123,10 @@ onUnmounted(() => {
         v-if="isPhone"
         class="imperial-nav__deploy"
         type="button"
-        aria-label="Open deployment status"
+        aria-label="Open deployed projects"
         @click="openDeploymentRegistry"
       >
-        DEPLOY
+        DEPLOYMENT
       </button>
       <button
         v-if="!isCompact"

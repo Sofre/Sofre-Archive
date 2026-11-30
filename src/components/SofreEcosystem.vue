@@ -7,7 +7,7 @@ import SectionHeader from './SectionHeader.vue'
     <SectionHeader
       overline="ECOSYSTEM"
       title="SOFRE ECOSYSTEM"
-      subtitle="A connected suite of tools, products, and platforms."
+      subtitle="A connected suite of tools and services that run this ecosystem."
     />
 
     <article class="wargear__domain sofre-ecosystem__panel">
