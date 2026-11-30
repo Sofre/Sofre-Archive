@@ -20,14 +20,14 @@ const isMobile = ref(false)
 let mobileQueryList: MediaQueryList | null = null
 
 const bootScript = [
-  'MECHANICUS SYSTEM INITIALIZATION',
+  'PORTFOLIO SYSTEM INITIALIZATION',
   '',
   '> POWER CORE: ONLINE',
-  '> MACHINE SPIRIT: AWAKENING',
+  '> SYSTEM INTERFACE: STARTING',
   '> ARCHIVE CORE: MOUNTING',
   '> KNOWLEDGE DATABASE: INDEXING',
   '> IDENTITY MATRIX: VERIFIED',
-  '> COGITATOR NETWORK: CONNECTED',
+  '> NETWORK: CONNECTED',
   '',
   'SYSTEM READY',
 ]
@@ -143,7 +143,7 @@ onUnmounted(() => {
   <div class="cogitator-os">
     <ArchiveBoot v-if="stage === 'legacy-boot'" @complete="handleLegacyBootComplete" />
 
-    <section v-else-if="stage === 'boot'" class="os-boot" aria-label="Mechanicus initialization">
+    <section v-else-if="stage === 'boot'" class="os-boot" aria-label="Portfolio initialization">
       <pre class="os-boot__text">{{ bootLines.join('\n') }}</pre>
     </section>
 
@@ -155,8 +155,8 @@ onUnmounted(() => {
           v-if="!isMobile"
           type="button"
           class="os-spirit-button"
-          aria-label="Enter Spirit Command terminal mode"
-          title="Spirit Command"
+          aria-label="Enter terminal mode"
+          title="Terminal Mode"
           @click="switchToTerminal"
         >
           <Monitor :size="22" aria-hidden="true" />
@@ -164,9 +164,9 @@ onUnmounted(() => {
         <RouterView />
 
         <div v-if="showMobileSwitchBar" class="os-mobile-switch" role="region" aria-label="Mobile system control">
-          <span class="os-mobile-switch__label">MECHANICUS INTERFACE</span>
+          <span class="os-mobile-switch__label">PORTFOLIO INTERFACE</span>
           <button type="button" class="os-mobile-switch__button" @click="switchToTerminal">
-            SPIRIT COMMAND
+            TERMINAL MODE
           </button>
         </div>
       </div>

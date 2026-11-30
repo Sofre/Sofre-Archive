@@ -5,8 +5,8 @@ import SectionHeader from './SectionHeader.vue'
 <template>
   <section id="research" class="research section reveal" aria-labelledby="research-title">
     <SectionHeader
-      overline="RESEARCH ARCHIVE"
-      title="THE FORBIDDEN RESEARCH ARCHIVE"
+      overline="RESEARCH"
+      title="RESEARCH PUBLICATIONS"
       subtitle="Research Papers"
     />
 

@@ -6,9 +6,9 @@ const emit = defineEmits<{ complete: [] }>()
 
 const progress = ref(0)
 const lines = [
-  '+++ INITIALIZING COGITATOR +++',
+  '+++ INITIALIZING PORTFOLIO +++',
   '',
-  'MACHINE SPIRIT ........ NOMINAL',
+  'SYSTEM ................ ONLINE',
   'DATABASE .............. CONNECTED',
   'IDENTITY .............. VERIFIED',
   'SECURITY .............. AUTHORIZED',

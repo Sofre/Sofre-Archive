@@ -4,10 +4,10 @@ import { skillDomains } from '../data/skills'
 </script>
 
 <template>
-  <section id="wargear" class="wargear section reveal" aria-labelledby="wargear-title">
+  <section id="skills" class="wargear section reveal" aria-labelledby="wargear-title">
     <SectionHeader
-      overline="WARGEAR"
-      title="WARGEAR & MACHINE SPIRIT APTITUDES"
+      overline="SKILLS"
+      title="TECHNICAL SKILLS"
       subtitle="Calibrated engineering capabilities across software, automation, and AI domains."
     />
 

@@ -16,30 +16,43 @@ export type Deployment = {
 export const deployments: Deployment[] = [
   {
     id: '001',
-    code: 'RPM-API',
-    title: 'Remote Patient Monitoring API',
-    subtitle: 'RESTful backend for managing patient vitals and real-time alerts',
+    code: 'MACSWC',
+    title: 'Multi Agent AI Conflict Simulation with Safety Constraints',
+    subtitle: 'Decision-support simulation using autonomous agents and deterministic validation',
     objective:
-      'Develop a RESTful API for managing patient vitals and alerts while keeping the backend portable, maintainable, and testable.',
-    architecture: ['Client', 'REST API', 'Spring Boot', 'H2 Database', 'Container Runtime'],
-    technologies: ['Java', 'Spring Boot', 'H2', 'Maven', 'Podman', 'REST API', 'Postman'],
+      'Model geopolitical tensions, coalition dynamics, and crisis scenarios with autonomous country agents constrained by validated rules and safety boundaries.',
+    architecture: ['Country Agents', 'Secretary/Board Agents', 'LLM Proposal Layer', 'Validation Engine', 'Simulation State'],
+    technologies: ['Python', 'LLMs', 'Multi-Agent Systems', 'Prompt Engineering', 'Mathematical Modeling', 'Optimization'],
     implementation:
-      'Built a Java Spring Boot application with clear service boundaries, data persistence, and endpoint validation. The system was containerized with Podman and tested via Postman for API reliability.',
-    status: 'Completed Prototype',
+      'Designed a simulation engine where autonomous agents generate proposals that are validated against world constraints before affecting the simulation state. The system blends LLM orchestration, structured decision support, and mathematical modeling to improve control and traceability.',
+    status: 'Selected for Research / Restricted',
     features: [
-      'RESTful endpoints for patient vitals and alert management',
-      'In-memory H2 database for lightweight testing and deployment',
-      'Containerized runtime for portable cross-platform execution',
-      'Maven-managed dependency and build workflow',
+      'Autonomous country agents with coordinated strategic behavior',
+      'Secretary and board-level validation for structural integrity',
+      'Deterministic simulation engine and safety-constrained state updates',
+      'LLM orchestration and prompt-driven crisis evaluation',
     ],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Sofre/RPM-API' },
-      { label: 'API Overview', url: 'https://github.com/Sofre/RPM-API' },
-    ],
-    note: 'This project highlights backend architecture discipline, API design, and practical deployment preparedness.',
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/Sofre/MACSWC' }],
+    note: 'This capstone project was selected as a research paper for IHCONCS 2026 in Zagreb. It remains restricted from public release while research continues.',
   },
   {
     id: '002',
+    code: 'BUBA-CLUB',
+    title: 'Buba Club MKD',
+    subtitle: 'Community platform for VW Beetle enthusiasts across Macedonia',
+    objective:
+      'Connect VW Beetle enthusiasts across Macedonia with club news, events, and community updates.',
+    implementation:
+      'The source repository describes this as a full-stack, frontend-heavy web platform. Further implementation details are not recorded here.',
+    architecture: [],
+    technologies: [],
+    status: 'Public Repository',
+    features: [],
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/Sofre/buba-club-mkd' }],
+    note: 'Project summary sourced from the public GitHub repository description.',
+  },
+  {
+    id: '003',
     code: 'INTELIQUIZ',
     title: 'InteliQuiz Game Platform',
     subtitle: 'AI-powered gamified learning system with review and admin workflows',
@@ -57,59 +70,39 @@ export const deployments: Deployment[] = [
       'Performance tracking, weak-area detection, and Excel export',
       'Dockerized deployment for portability',
     ],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Sofre/InteliQuizzGaming_.NET_wRAG' },
-      { label: 'Project Page', url: 'https://github.com/Sofre/InteliQuizzGaming_.NET_wRAG' },
-    ],
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/Sofre/InteliQuizzGaming_.NET_wRAG' }],
     note: 'This was a strong integration of full-stack architecture, AI retrieval, and responsible content governance in an applied learning environment.',
+  },
+]
+
+export type LiveDeployment = {
+  id: string
+  name: string
+  url: string
+  category?: string
+  description?: string
+  missionBrief?: string
+  technologies?: string[]
+  deploymentDate?: string
+  repositoryUrl?: string
+}
+
+export const liveDeployments: LiveDeployment[] = [
+  {
+    id: '001',
+    name: 'Sofre Archive',
+    url: 'https://sofre-archive.vercel.app/',
+    repositoryUrl: 'https://github.com/Sofre/Sofre-Archive',
+  },
+  {
+    id: '002',
+    name: 'Meerkat Leaderboard',
+    url: 'https://meerkat-leaderboard.vercel.app/',
   },
   {
     id: '003',
-    code: 'HRIMTHURSHUB',
-    title: 'HrimthursHub',
-    subtitle: 'Site and workforce management system with operational dashboards',
-    objective:
-      'Build a modular workforce and site management platform to coordinate employees, attendance, materials, payments, and field operations through structured workflows.',
-    architecture: ['NestJS API', 'Prisma ORM', 'PostgreSQL', 'Angular Frontend', 'Google Maps', 'Scheduling Services'],
-    technologies: ['NestJS', 'Prisma ORM', 'Angular', 'PostgreSQL', 'Google Maps API', 'Firebase', 'Background Jobs'],
-    implementation:
-      'Designed a modular backend using NestJS and Prisma with DTO validation and repository/service patterns, while building a responsive Angular frontend with dashboards and data management interfaces. The system also includes maps, notifications, and scheduled reporting tasks.',
-    status: 'Completed Platform',
-    features: [
-      'Employee, site, material, attendance, and payment management',
-      'Role-based workflows and dashboard-driven UI',
-      'Google Maps geocoding for site distance and location calculations',
-      'Firebase notifications and stock-monitoring automation',
-      'Structured relational modeling with PostgreSQL',
-    ],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Sofre/HrimthursHub-Site-and-Workload-ManagmentSystem' },
-      { label: 'Project Repository', url: 'https://github.com/Sofre/HrimthursHub-Site-and-Workload-ManagmentSystem' },
-    ],
-    note: 'This project demonstrates the practical application of backend modularity, database design, role-driven interfaces, and operational workflows.',
-  },
-  {
-    id: '004',
-    code: 'MULTI-AGENT',
-    title: 'Multi Agent AI Conflict Simulation with Safety Constraints',
-    subtitle: 'Decision-support simulation using autonomous agents and deterministic validation',
-    objective:
-      'Model geopolitical tensions, coalition dynamics, and crisis scenarios with autonomous country agents constrained by validated rules and safety boundaries.',
-    architecture: ['Country Agents', 'Secretary/Board Agents', 'LLM Proposal Layer', 'Validation Engine', 'Simulation State'],
-    technologies: ['Python', 'LLMs', 'Multi-Agent Systems', 'Prompt Engineering', 'Mathematical Modeling', 'Optimization'],
-    implementation:
-      'Designed a simulation engine where autonomous agents generate proposals that are validated against world constraints before affecting the simulation state. The system blends LLM orchestration, structured decision support, and mathematical modeling to improve control and traceability.',
-    status: 'Research Active / Not Public',
-    features: [
-      'Autonomous country agents with coordinated strategic behavior',
-      'Secretary and board-level validation for structural integrity',
-      'Deterministic simulation engine and safety-constrained state updates',
-      'LLM orchestration and prompt-driven crisis evaluation',
-    ],
-    links: [
-      { label: 'Project Status', url: '#' },
-      { label: 'Conference Preview', url: '#' },
-    ],
-    note: 'This project is being prepared for presentation at IHCONCS 2026 and remains intentionally restricted from public release while research continues.',
+    name: 'Buba Klub MKD',
+    url: 'https://bubaklubmkd.mk/',
+    repositoryUrl: 'https://github.com/Sofre/buba-club-mkd',
   },
 ]

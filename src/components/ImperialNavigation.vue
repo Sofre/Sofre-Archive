@@ -90,12 +90,12 @@ onUnmounted(() => {
 <template>
   <header class="imperial-nav">
     <div class="imperial-nav__bar">
-      <p class="imperial-nav__sigil">IMPERIUM ARCHIVE</p>
+      <p class="imperial-nav__sigil">SOFRE ARCHIVE</p>
       <button
         v-if="!isMobile"
         class="imperial-nav__spirit"
         type="button"
-        aria-label="Enter Spirit Command terminal mode"
+        aria-label="Enter terminal mode"
         title="System Control"
         @click="mobileSystemControlOpen = !mobileSystemControlOpen"
       >
@@ -125,10 +125,10 @@ onUnmounted(() => {
     <div v-if="mobileSystemControlOpen" class="imperial-nav__system-control" role="dialog" aria-label="System control panel">
       <p class="imperial-nav__system-title">SYSTEM CONTROL</p>
       <button type="button" class="imperial-nav__system-item" @click="setMechanicusInterface">
-        MECHANICUS INTERFACE
+        PORTFOLIO INTERFACE
       </button>
       <button v-if="!isMobile" type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
-        SPIRIT COMMAND
+        TERMINAL MODE
       </button>
       <button type="button" class="imperial-nav__system-item" @click="mobileSystemControlOpen = false">
         SYSTEM STATUS: ONLINE
@@ -139,7 +139,7 @@ onUnmounted(() => {
     </div>
 
     <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile archive terminal">
-      <p class="imperial-nav__mobile-title">+++ MOBILE COGITATOR TERMINAL +++</p>
+      <p class="imperial-nav__mobile-title">+++ MOBILE NAVIGATION +++</p>
       <button
         v-for="section in sections"
         :key="`m-${section.id}`"

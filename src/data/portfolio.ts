@@ -40,6 +40,9 @@ export const portfolioData = {
   education: {
     institution: 'UNIVERSITY AMERICAN COLLEGE SKOPJE (UACS)',
     degree: 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE',
+    completionDate: '7 July 2026',
+    gpa: '3.50',
+    capstone: 'Multi Agent AI Conflict Simulation with Safety Constraints',
     coursework: [
       'DATA STRUCTURES & ALGORITHMS',
       'OBJECT-ORIENTED PROGRAMMING',

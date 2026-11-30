@@ -25,6 +25,8 @@ export const skillDomains: SkillDomain[] = [
       { name: 'Prisma ORM', calibration: 74, note: 'Type-safe data access patterns' },
       { name: 'NestJS', calibration: 76, note: 'Modular backend service architecture' },
       { name: 'REST APIs', calibration: 92, note: 'Contract-driven service integrations' },
+      { name: 'FastAPI', calibration: 86, note: 'Python API services and backend workflows' },
+      { name: 'Pydantic', calibration: 84, note: 'Data validation and typed API models' },
     ],
   },
   {
@@ -56,6 +58,8 @@ export const skillDomains: SkillDomain[] = [
       { name: 'Prompt Engineering', calibration: 82, note: 'Structured, reliable prompting patterns' },
       { name: 'Agent Orchestration', calibration: 80, note: 'Coordinated decision workflows' },
       { name: 'AI-Assisted Development', calibration: 90, note: 'Productivity and engineering acceleration' },
+      { name: 'Claude Coursework', calibration: 88, note: 'Applied Claude capabilities and AI-assisted workflows' },
+      { name: 'AI Fluency', calibration: 88, note: 'Effective, responsible, and practical use of AI systems' },
     ],
   },
   {

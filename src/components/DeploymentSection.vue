@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import SectionHeader from './SectionHeader.vue'
-import ProjectSchematic from './ProjectSchematic.vue'
 import { deployments } from '../data/projects'
 
 const primaryDeployments = computed(() => deployments.slice(0, 3))
@@ -49,11 +48,13 @@ onUnmounted(() => {
 
 <template>
   <section id="deployments" class="deployments section reveal" aria-labelledby="deployments-title">
-    <SectionHeader
-      overline="DEPLOYMENTS"
-      title="HISTORICAL DEPLOYMENTS"
-      subtitle="Major projects archived as full deployment dossiers."
-    />
+    <div id="deployments-title">
+      <SectionHeader
+        overline="PROJECTS"
+        title="PROJECTS"
+        subtitle="Major projects with objectives, architecture, implementation details, and results."
+      />
+    </div>
 
     <article
       v-for="project in primaryDeployments"
@@ -62,7 +63,7 @@ onUnmounted(() => {
       :class="{ 'is-forbidden': project.code === 'MACSWC' }"
     >
       <p class="deployments__record-code">+++ DEPLOYMENT RECORD {{ project.id }} +++</p>
-      <h3 id="deployments-title">{{ project.code }} // {{ project.title }}</h3>
+      <h3>{{ project.code }} // {{ project.title }}</h3>
       <p class="deployments__subtitle">{{ project.subtitle }}</p>
 
       <div class="deployments__grid">
@@ -86,9 +87,6 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <p class="deployments__label">SYSTEM ARCHITECTURE</p>
-      <ProjectSchematic :nodes="project.architecture" :accent="project.code === 'MACSWC' ? 'crimson' : 'gold'" />
-
       <p class="deployments__label">KEY FEATURES</p>
       <ul>
         <li v-for="feature in project.features" :key="feature">{{ feature }}</li>
@@ -103,7 +101,7 @@ onUnmounted(() => {
     </article>
 
     <div v-if="availableArchivedDeployments.length" class="deployments__more">
-      <p class="deployments__more-label">+++ ADDITIONAL RECORDS LOCKED IN DEEP ARCHIVE +++</p>
+      <p class="deployments__more-label">+++ ADDITIONAL PROJECT RECORDS +++</p>
       <div class="deployments__more-actions">
         <button type="button" class="deployments__open-archive" :disabled="isLoadingArchive" @click="openArchiveWindow">
           {{ isLoadingArchive ? 'FETCHING ARCHIVE RECORDS...' : 'FETCH MORE DEPLOYMENTS' }}
@@ -119,7 +117,7 @@ onUnmounted(() => {
         <header class="deployments-window__header">
           <p>+++ EXTENDED DEPLOYMENT ARCHIVE +++</p>
           <div class="deployments-window__header-actions">
-            <a class="deployments__source-link" href="https://github.com/Sofre" target="_blank" rel="noreferrer noopener">GO INTO THE VOID</a>
+            <a class="deployments__source-link" href="https://github.com/Sofre" target="_blank" rel="noreferrer noopener">VIEW GITHUB PROFILE</a>
             <button type="button" @click="closeArchiveWindow">CLOSE WINDOW</button>
           </div>
         </header>
@@ -155,9 +153,6 @@ onUnmounted(() => {
                 <p>{{ project.implementation }}</p>
               </div>
             </div>
-
-            <p class="deployments__label">SYSTEM ARCHITECTURE</p>
-            <ProjectSchematic :nodes="project.architecture" :accent="project.code === 'MACSWC' ? 'crimson' : 'gold'" />
 
             <p class="deployments__label">KEY FEATURES</p>
             <ul>

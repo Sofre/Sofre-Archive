@@ -5,7 +5,7 @@ type ArchiveMetric = { label: string; value: string; state: 'ok' | 'warn' }
 
 const baseStatus: StatusLine[] = [
   { label: 'IDENTITY', value: 'VERIFIED', state: 'ok' },
-  { label: 'MACHINE SPIRIT', value: 'NOMINAL', state: 'ok' },
+  { label: 'SYSTEM ENGINE', value: 'NOMINAL', state: 'ok' },
   { label: 'DATABASE', value: 'CONNECTED', state: 'ok' },
   { label: 'SECURITY', value: 'AUTHORIZED', state: 'ok' },
   { label: 'SYSTEM STATUS', value: 'ONLINE', state: 'ok' },
@@ -35,7 +35,7 @@ export function useSystemStatus() {
     { label: 'DIAGRAMS DRAWN', value: '312', state: 'ok' },
     { label: 'TEXTBOOKS WRITTEN', value: '9', state: 'ok' },
     { label: 'DIAGNOSTICS RUN', value: diagnosticsRuns.value.toLocaleString(), state: 'ok' },
-    { label: 'FIELD DEPLOYMENTS', value: fieldDeployments.value.toLocaleString(), state: 'ok' },
+    { label: 'PROJECT DEPLOYMENTS', value: fieldDeployments.value.toLocaleString(), state: 'ok' },
     { label: 'AGENTS ORCHESTRATED', value: '58', state: 'ok' },
   ])
 

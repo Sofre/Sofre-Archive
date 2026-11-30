@@ -1,4 +1,4 @@
-# Sofre Archive - Imperium Archive // Warhammer 40k Inspired Engineering Portfolio
+# Sofre Archive // Warhammer 40k Inspired Engineering Portfolio
 
 
 ## SOON
@@ -69,6 +69,10 @@ Version 2.0.1 refines interaction behavior, responsive controls, and terminal vi
 - src/components: UI components and terminal interfaces
 - src/composables: reusable reactive logic
 - src/data: portfolio content and data modules
+
+## Live Deployment Archive
+
+The live archive is configured separately from the historical project dossiers. Add only real public app URLs to `liveDeployments` in `src/data/projects.ts`; optional categories, descriptions, dates, and repository URLs appear when provided. The Vercel function at `/api/deployment-health` checks configured URLs server-side, follows redirects, falls back from unsupported `HEAD` requests to `GET`, and caches normal results for 60 seconds. It limits each health check to five concurrent requests, rate-limits API calls, and throttles manual refreshes. HTTP 404 is `OFFLINE`; other unsuccessful responses and connectivity failures are `MAINTENANCE`.
 
 ## Development
 Install dependencies:

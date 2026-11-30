@@ -75,7 +75,7 @@ const suggestions = computed<Suggestion[]>(() => {
       { value: '/open /PROJECTS', desc: 'Open archive sector' },
       { value: '/srch "Programming Languages"', desc: 'Search category' },
       { value: '/find "Spring"', desc: 'Global search' },
-      { value: '/gui', desc: 'Switch to Mechanicus interface' },
+      { value: '/gui', desc: 'Switch to portfolio interface' },
     ]
   }
 
@@ -116,7 +116,7 @@ const suggestions = computed<Suggestion[]>(() => {
     '/education',
     '/research',
     '/contact',
-    '/wargear',
+    '/skills',
     '/ai',
     '/automation',
     '/cv',
@@ -147,12 +147,12 @@ const printWelcome = () => {
   if (isMobile.value) {
     pushLines('system', [
       '┌─────────────────────────────┐',
-      '│ ⚙ SPIRIT COMMAND           │',
+      '│ ⚙ TERMINAL MODE            │',
       `│ COGITUS // ${props.portfolio.node.padEnd(13).slice(0, 13)} │`,
       '│ ● ONLINE       MACHINE OK  │',
       '└─────────────────────────────┘',
       '',
-      'COGITATOR OS v4.0.1',
+      'PORTFOLIO TERMINAL v4.0.1',
       '',
       'ARCHIVE ACCESS GRANTED.',
       '',
@@ -163,12 +163,12 @@ const printWelcome = () => {
 
   pushLines('system', [
     '╔══════════════════════════════════════════════════════════════════╗',
-    '║ SPIRIT COMMAND // COGITUS                                       ║',
-    `║ COGITATOR NODE: ${props.portfolio.node.padEnd(47).slice(0, 47)}║`,
-    '║ MACHINE SPIRIT: ONLINE                                          ║',
+    '║ TERMINAL MODE                                                   ║',
+    `║ PORTFOLIO NODE: ${props.portfolio.node.padEnd(46).slice(0, 46)}║`,
+    '║ SYSTEM STATUS: ONLINE                                           ║',
     '╚══════════════════════════════════════════════════════════════════╝',
     '',
-    'COGITATOR OS v4.0.1',
+    'PORTFOLIO TERMINAL v4.0.1',
     '',
     'ARCHIVE ACCESS GRANTED.',
     '',
@@ -222,7 +222,7 @@ const listRecord = (categoryName: string, recordName: string) => {
   const desc = record.description.length > 38 ? `${record.description.slice(0, 35)}...` : record.description
   pushLines('result', [
     '╔══════════════════════════════════════════════╗',
-    `║ COGITATOR RECORD // ${record.name.padEnd(26).slice(0, 26)}║`,
+    `║ PROJECT RECORD // ${record.name.padEnd(29).slice(0, 29)}║`,
     '╠══════════════════════════════════════════════╣',
     `║ CATEGORY: ${category.category.toUpperCase().padEnd(24).slice(0, 24)}║`,
     '║ STATUS: OPERATIONAL                       ║',
@@ -324,8 +324,8 @@ const openDirectory = (path: string) => {
     runContact()
     return
   }
-  if (normalized === '/TECHNICAL_ARCHIVE' || normalized === '/WARGEAR') {
-    runWargear()
+  if (normalized === '/TECHNICAL_ARCHIVE' || normalized === '/SKILLS') {
+    runSkills()
     return
   }
   if (normalized === '/AI_SYSTEMS') {
@@ -342,14 +342,13 @@ const openDirectory = (path: string) => {
 
 const runStatus = () => {
   pushLines('result', [
-    'COGITATOR SYSTEM STATUS',
+    'SYSTEM STATUS',
     '',
-    'MACHINE SPIRIT       ONLINE',
+    'SYSTEM ENGINE        ONLINE',
     'ARCHIVE CORE         ONLINE',
     'KNOWLEDGE INDEX      100%',
     'SYSTEM INTEGRITY     100%',
     'NETWORK              STABLE',
-    'HERESY DETECTED      0',
     'ACCESS LEVEL         PUBLIC',
   ])
 }
@@ -390,6 +389,18 @@ const runEducation = () => {
     'DEGREE:',
     props.portfolio.education.degree,
     '',
+    'COMPLETION DATE:',
+    props.portfolio.education.completionDate,
+    '',
+    'GPA:',
+    props.portfolio.education.gpa,
+    '',
+    'CAPSTONE PROJECT:',
+    props.portfolio.education.capstone,
+    '',
+    'RECOGNITION:',
+    'Selected as a research paper for IHCONCS 2026, Zagreb',
+    '',
     'COURSEWORK:',
     ...props.portfolio.education.coursework,
   ])
@@ -409,8 +420,8 @@ const runContact = () => {
   pushLines('result', ['', 'SYSTEM MESSAGE:', 'Use authorized communication channels to establish contact.'])
 }
 
-const runWargear = () => {
-  pushLines('result', ['WAR GEAR ARCHIVE', ''])
+const runSkills = () => {
+  pushLines('result', ['TECHNICAL SKILLS', ''])
   allSkills.value.slice(0, 20).forEach((skill, index) => {
     pushLine({ type: 'result', text: `[${String(index + 1).padStart(2, '0')}] ${skill.name.toUpperCase()}` })
   })
@@ -446,12 +457,12 @@ const switchToGui = () => {
   pushLines('warning', [
     'SWITCHING INTERFACE PROTOCOL...',
     '',
-    'SPIRIT COMMAND DISENGAGING.',
-    'MECHANICUS INTERFACE INITIALIZING...',
+    'TERMINAL MODE DISENGAGING.',
+    'PORTFOLIO INTERFACE INITIALIZING...',
     '',
     '[OK]',
     '',
-    'COGITATOR GUI ONLINE.',
+    'PORTFOLIO INTERFACE ONLINE.',
   ])
   window.setTimeout(() => emit('switchGui'), 900)
 }
@@ -468,14 +479,14 @@ const handleCommand = (raw: string) => {
     pushLines('result', [
       'AVAILABLE COMMANDS',
       '/help /ls /open /srch /find /status /about /projects',
-      '/experience /education /research /contact /wargear',
+      '/experience /education /research /contact /skills',
       '/ai /automation /cv /clear /gui',
     ])
     return
   }
 
   if (/^\/ls$/i.test(command)) {
-    pushLines('result', ['COGITATOR ARCHIVE', '', ...archiveDirectories])
+    pushLines('result', ['PORTFOLIO ARCHIVE', '', ...archiveDirectories])
     return
   }
 
@@ -514,8 +525,8 @@ const handleCommand = (raw: string) => {
     return
   }
 
-  if (/^\/wargear$/i.test(command)) {
-    runWargear()
+  if (/^\/skills$/i.test(command)) {
+    runSkills()
     return
   }
 
@@ -574,7 +585,7 @@ const handleCommand = (raw: string) => {
     return
   }
 
-  pushLines('error', ['[ERROR // 0x17]', 'COGITATOR DOES NOT RECOGNIZE THIS COMMAND.', '', 'Consult:', '/help'])
+  pushLines('error', ['[ERROR // 0x17]', 'THE TERMINAL DOES NOT RECOGNIZE THIS COMMAND.', '', 'Try:', '/help'])
 }
 
 const executeInput = () => {
@@ -730,11 +741,11 @@ onUnmounted(() => {
 <template>
   <section class="spirit-command" :class="{ 'spirit-command--mobile': isMobile }">
     <div class="spirit-command__terminal" :class="{ 'spirit-command__terminal--mobile': isMobile }">
-      <header class="spirit-command__header" :class="{ 'spirit-command__header--mobile': isMobile }" aria-label="Cogitator machine header">
+      <header class="spirit-command__header" :class="{ 'spirit-command__header--mobile': isMobile }" aria-label="Terminal status header">
         <pre class="spirit-command__frame">┌──────────────────────────────────────────────────────────────┐
-│ ⚙ SPIRIT COMMAND // COGITUS                                 │
-│ COGITATOR NODE: {{ props.portfolio.node }}                                    │
-│ STATUS: ONLINE                     MACHINE SPIRIT: STABLE    │
+│ ⚙ TERMINAL MODE                                            │
+│ PORTFOLIO NODE: {{ props.portfolio.node }}                                  │
+│ STATUS: ONLINE                     SYSTEM ENGINE: STABLE    │
 └──────────────────────────────────────────────────────────────┘</pre>
 
         <div class="spirit-command__diag">
@@ -749,7 +760,7 @@ onUnmounted(() => {
           <span class="is-online">● ONLINE</span>
           <span class="is-processing">● INDEX READY</span>
           <span class="is-online">● ARCHIVE MOUNTED</span>
-          <span class="is-online">● MACHINE SPIRIT STABLE</span>
+          <span class="is-online">● SYSTEM ENGINE STABLE</span>
         </div>
       </header>
 

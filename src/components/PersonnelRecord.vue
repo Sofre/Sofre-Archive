@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import SectionHeader from './SectionHeader.vue'
 
 const terminalLines = [
-  '+++ IMPERIUM RECORD +++',
+  '+++ PROFESSIONAL PROFILE +++',
   '',
   'DESIGNATION',
   'DUSHKO SOFRONIEVSKI',
@@ -78,8 +78,8 @@ onMounted(() => {
 <template>
   <section id="imperium-record" class="personnel-record section reveal" aria-labelledby="record-title">
     <SectionHeader
-      overline="IMPERIUM RECORD"
-      title="PURITY EDICT"
+      overline="PROFESSIONAL PROFILE"
+      title="CAREER SUMMARY"
       subtitle="A technical record of systems, machines and artificial intelligence."
     />
 

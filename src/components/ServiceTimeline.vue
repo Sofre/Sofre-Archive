@@ -6,15 +6,31 @@ import { serviceHistory } from '../data/experience'
 <template>
   <section id="service-history" class="service-timeline section reveal" aria-labelledby="campaigns-title">
     <SectionHeader
-      overline="SERVICE TO THE THRONE"
-      title="HISTORICAL CAMPAIGNS"
-      subtitle="Professional experience documented as campaign-grade engineering records."
+      overline="EXPERIENCE"
+      title="PROFESSIONAL EXPERIENCE"
+      subtitle="Work experience, responsibilities, systems, and achievements."
     />
 
     <div class="service-timeline__line" />
     <article v-for="record in serviceHistory" :key="record.id" class="service-timeline__entry">
       <div class="service-timeline__marker" aria-hidden="true" />
-      <p class="service-timeline__code">+++ HISTORICAL CAMPAIGN {{ record.id }} +++</p>
+      <a
+        v-if="record.previewUrl"
+        class="service-timeline__preview"
+        :href="record.previewUrl"
+        target="_blank"
+        rel="noreferrer noopener"
+        :aria-label="`Visit ${record.organization}`"
+      >
+        <img
+          v-if="record.logoUrl"
+          class="service-timeline__logo"
+          :src="record.logoUrl"
+          :alt="`${record.organization} logo`"
+          loading="lazy"
+        />
+      </a>
+      <p class="service-timeline__code">+++ EXPERIENCE RECORD {{ record.id }} +++</p>
       <h3 id="campaigns-title">{{ record.title }}</h3>
       <p class="service-timeline__org">{{ record.organization }}</p>
       <p class="service-timeline__period">{{ record.period }}</p>

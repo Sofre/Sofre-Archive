@@ -15,7 +15,7 @@ const { lines, metrics, timestamp } = useSystemStatus()
       </li>
     </ul>
 
-    <p class="system-status__title system-status__title--secondary">+++ ENGINEERING DOSSIER METRICS +++</p>
+    <p class="system-status__title system-status__title--secondary">+++ ENGINEERING PROFILE METRICS +++</p>
     <ul class="system-status__list system-status__metrics">
       <li v-for="metric in metrics" :key="metric.label" class="system-status__row">
         <span class="system-status__label">{{ metric.label }}</span>
