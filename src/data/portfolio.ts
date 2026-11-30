@@ -74,7 +74,7 @@ export const archiveDirectories = [
   '/EXPERIENCE',
   '/EDUCATION',
   '/PROJECTS',
-  '/TECHNICAL_ARCHIVE',
+  '/TECHNICAL_SPACE',
   '/AI_SYSTEMS',
   '/INDUSTRIAL_AUTOMATION',
   '/RESEARCH',

@@ -103,18 +103,18 @@ onUnmounted(() => {
       <p class="deployments__more-label">+++ ADDITIONAL PROJECT RECORDS +++</p>
       <div class="deployments__more-actions">
         <button type="button" class="deployments__open-archive" :disabled="isLoadingArchive" @click="openArchiveWindow">
-          {{ isLoadingArchive ? 'FETCHING ARCHIVE RECORDS...' : 'FETCH MORE PROJECTSS' }}
+          {{ isLoadingArchive ? 'FETCHING SPACE RECORDS...' : 'FETCH MORE PROJECTSS' }}
         </button>
       </div>
     </div>
   </section>
 
   <Teleport to="body">
-    <div v-if="isArchiveWindowOpen" class="deployments-window" role="dialog" aria-modal="true" aria-label="Extended deployment archive">
+    <div v-if="isArchiveWindowOpen" class="deployments-window" role="dialog" aria-modal="true" aria-label="Extended deployment space">
       <div class="deployments-window__backdrop" @click="closeArchiveWindow" />
       <section class="deployments-window__panel">
         <header class="deployments-window__header">
-          <p>+++ EXTENDED DEPLOYMENT ARCHIVE +++</p>
+          <p>+++ EXTENDED DEPLOYMENT SPACE +++</p>
           <div class="deployments-window__header-actions">
             <a class="deployments__source-link" href="https://github.com/Sofre" target="_blank" rel="noreferrer noopener">VIEW GITHUB PROFILE</a>
             <button type="button" @click="closeArchiveWindow">CLOSE WINDOW</button>

@@ -5,8 +5,8 @@ const { lines, metrics, timestamp } = useSystemStatus()
 </script>
 
 <template>
-  <section class="system-status" aria-label="Archive access terminal">
-    <p class="system-status__title">+++ ARCHIVE ACCESS TERMINAL +++</p>
+  <section class="system-status" aria-label="Space access terminal">
+    <p class="system-status__title">+++ SPACE ACCESS TERMINAL +++</p>
     <p class="system-status__stamp">STAMP: {{ timestamp }}</p>
     <ul class="system-status__list">
       <li v-for="line in lines" :key="line.label" class="system-status__row">

@@ -8,7 +8,7 @@ import { commendations } from '../data/research'
     <SectionHeader
       overline="COMMENDATIONS"
       title="HIGH-ECHELON COMMENDATIONS"
-      subtitle="Professional endorsements preserved in official archive format."
+      subtitle="Professional endorsements preserved in official space format."
     />
 
     <article v-for="record in commendations" :key="record.name" class="commendations__document">

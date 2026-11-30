@@ -75,18 +75,18 @@ export const deployments: Deployment[] = [
   },
   {
     id: '004',
-    code: 'SOFRE-ARCHIVE',
-    title: 'Sofre Archive',
-    subtitle: 'Interactive engineering portfolio and project archive',
+    code: 'SOFRE-SPACE',
+    title: 'Sofre Space',
+    subtitle: 'Interactive engineering portfolio and project space',
     objective:
-      'Present professional experience, academic work, technical projects, research interests, and contact information through an interactive archive interface.',
+      'Present professional experience, academic work, technical projects, research interests, and contact information through an interactive space interface.',
     architecture: ['Vue Application', 'Vite Build', 'Component System', 'Deployment Health API'],
     technologies: ['Vue', 'TypeScript', 'Vite', 'SCSS', 'Three.js'],
     implementation:
-      'Built a responsive portfolio interface with archived project records, live deployment monitoring, terminal interactions, and a system-style visual presentation.',
+      'Built a responsive portfolio interface with project records, live deployment monitoring, terminal interactions, and a system-style visual presentation.',
     status: 'Live Deployment',
     features: [
-      'Interactive project and personnel archive',
+      'Interactive project and personnel hub',
       'Live deployment health monitoring',
       'Responsive mechanical terminal interface',
       'Structured research and experience sections',
@@ -115,7 +115,7 @@ export const deployments: Deployment[] = [
       'Academy-oriented performance presentation',
     ],
     links: [{ label: 'Visit Live Project', url: 'https://meerkat-leaderboard.vercel.app/' }],
-    note: 'This project is registered as a live deployment in the archive.',
+    note: 'This project is registered as a live deployment in the space.',
   },
   {
     id: '006',
@@ -159,7 +159,7 @@ export type LiveDeployment = {
 export const liveDeployments: LiveDeployment[] = [
   {
     id: '001',
-    name: 'Sofre Archive',
+    name: 'Sofre Space',
     url: 'https://sofre-archive.vercel.app/',
     repositoryUrl: 'https://github.com/Sofre/Sofre-Archive',
     deploymentSite: 'Vercel',

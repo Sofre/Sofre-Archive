@@ -71,8 +71,8 @@ const suggestions = computed<Suggestion[]>(() => {
   if (!trimmed) {
     return [
       { value: '/help', desc: 'Command reference' },
-      { value: '/ls', desc: 'List archive nodes' },
-      { value: '/open /PROJECTS', desc: 'Open archive sector' },
+      { value: '/ls', desc: 'List space nodes' },
+      { value: '/open /PROJECTS', desc: 'Open space sector' },
       { value: '/srch "Programming Languages"', desc: 'Search category' },
       { value: '/find "Spring"', desc: 'Global search' },
       { value: '/gui', desc: 'Switch to portfolio interface' },
@@ -84,7 +84,7 @@ const suggestions = computed<Suggestion[]>(() => {
     return props.portfolio.categories
       .filter((c) => normalize(c.category).includes(normalize(q)))
       .slice(0, 8)
-      .map((c) => ({ value: `/srch "${c.category}"`, desc: 'Archive category' }))
+      .map((c) => ({ value: `/srch "${c.category}"`, desc: 'Space category' }))
   }
 
   if (trimmed.startsWith('/srch "') && trimmed.includes('"-"')) {
@@ -154,7 +154,7 @@ const printWelcome = () => {
       '',
       'PORTFOLIO TERMINAL v4.0.1',
       '',
-      'ARCHIVE ACCESS GRANTED.',
+      'SPACE ACCESS GRANTED.',
       '',
       'TYPE /help FOR COMMANDS.',
     ])
@@ -170,7 +170,7 @@ const printWelcome = () => {
     '',
     'PORTFOLIO TERMINAL v4.0.1',
     '',
-    'ARCHIVE ACCESS GRANTED.',
+    'SPACE ACCESS GRANTED.',
     '',
     'TYPE /help FOR AVAILABLE COMMANDS.',
   ])
@@ -180,7 +180,7 @@ const listCategory = (categoryName: string) => {
   const category = props.portfolio.categories.find((entry) => normalize(entry.category) === normalize(categoryName))
 
   if (!category) {
-    pushLines('error', ['[ERROR // 0x17]', 'ARCHIVE NODE NOT FOUND.', 'Consult: /help'])
+    pushLines('error', ['[ERROR // 0x17]', 'SPACE NODE NOT FOUND.', 'Consult: /help'])
     return
   }
 
@@ -197,7 +197,7 @@ const listRecord = (categoryName: string, recordName: string) => {
   const record = category?.records.find((entry) => normalize(entry.name) === normalize(recordName))
 
   if (!category || !record) {
-    pushLines('error', ['[ERROR // 0x17]', 'RECORD NOT FOUND IN ARCHIVE.', 'Consult: /srch "<category>"'])
+    pushLines('error', ['[ERROR // 0x17]', 'RECORD NOT FOUND IN SPACE.', 'Consult: /srch "<category>"'])
     return
   }
 
@@ -259,7 +259,7 @@ const globalFind = (query: string) => {
     }
   })
 
-  pushLines('warning', ['[SCANNING ARCHIVE...]', `[INDEX MATCH FOUND] ${hits.length} RECORDS IDENTIFIED`])
+  pushLines('warning', ['[SCANNING SPACE...]', `[INDEX MATCH FOUND] ${hits.length} RECORDS IDENTIFIED`])
   if (!hits.length) {
     pushLine({ type: 'error', text: 'NO MATCHES DETECTED.' })
     return
@@ -273,7 +273,7 @@ const globalFind = (query: string) => {
 }
 
 const printProjects = () => {
-  pushLines('result', ['PROJECT ARCHIVE', ''])
+  pushLines('result', ['PROJECT SPACE', ''])
   props.portfolio.projects.forEach((project, index) => {
     pushLine({ type: 'result', text: `[${String(index + 1).padStart(2, '0')}] ${project.code}` })
     pushLine({ type: 'result', text: `     ${project.subtitle}` })
@@ -324,7 +324,7 @@ const openDirectory = (path: string) => {
     runContact()
     return
   }
-  if (normalized === '/TECHNICAL_ARCHIVE' || normalized === '/SKILLS') {
+  if (normalized === '/TECHNICAL_SPACE' || normalized === '/SKILLS') {
     runSkills()
     return
   }
@@ -337,7 +337,7 @@ const openDirectory = (path: string) => {
     return
   }
 
-  pushLine({ type: 'error', text: 'UNKNOWN ARCHIVE DIRECTORY.' })
+  pushLine({ type: 'error', text: 'UNKNOWN SPACE DIRECTORY.' })
 }
 
 const runStatus = () => {
@@ -345,7 +345,7 @@ const runStatus = () => {
     'SYSTEM STATUS',
     '',
     'SYSTEM ENGINE        ONLINE',
-    'ARCHIVE CORE         ONLINE',
+    'SPACE CORE           ONLINE',
     'KNOWLEDGE INDEX      100%',
     'SYSTEM INTEGRITY     100%',
     'NETWORK              STABLE',
@@ -372,7 +372,7 @@ const runAbout = () => {
 }
 
 const runExperience = () => {
-  pushLines('result', ['EXPERIENCE ARCHIVE', ''])
+  pushLines('result', ['EXPERIENCE SPACE', ''])
   props.portfolio.experience.forEach((exp, index) => {
     pushLine({ type: 'result', text: `[${String(index + 1).padStart(2, '0')}] ${exp.title.toUpperCase()}` })
     pushLine({ type: 'result', text: `     ${exp.organization} // ${exp.period}` })
@@ -407,7 +407,7 @@ const runEducation = () => {
 }
 
 const runResearch = () => {
-  pushLines('result', ['RESEARCH ARCHIVE', '', ...props.portfolio.researchTopics.map((topic) => `- ${topic}`)])
+  pushLines('result', ['RESEARCH SPACE', '', ...props.portfolio.researchTopics.map((topic) => `- ${topic}`)])
 }
 
 const runContact = () => {
@@ -429,7 +429,7 @@ const runSkills = () => {
 
 const runAi = () => {
   const aiCategory = props.portfolio.categories.find((entry) => normalize(entry.category) === normalize('AI & Intelligent Systems'))
-  pushLines('result', ['AI SYSTEMS ARCHIVE', ''])
+  pushLines('result', ['AI SYSTEMS SPACE', ''])
   aiCategory?.records.forEach((record) => {
     pushLine({ type: 'result', text: `${record.name.toUpperCase()} // ${record.description}` })
   })
@@ -437,7 +437,7 @@ const runAi = () => {
 
 const runAutomation = () => {
   const autoCategory = props.portfolio.categories.find((entry) => normalize(entry.category) === normalize('Industrial Automation'))
-  pushLines('result', ['INDUSTRIAL AUTOMATION ARCHIVE', ''])
+  pushLines('result', ['INDUSTRIAL AUTOMATION SPACE', ''])
   autoCategory?.records.forEach((record) => {
     pushLine({ type: 'result', text: `${record.name.toUpperCase()} // ${record.description}` })
   })
@@ -486,7 +486,7 @@ const handleCommand = (raw: string) => {
   }
 
   if (/^\/ls$/i.test(command)) {
-    pushLines('result', ['PORTFOLIO ARCHIVE', '', ...archiveDirectories])
+    pushLines('result', ['PORTFOLIO SPACE', '', ...archiveDirectories])
     return
   }
 
@@ -751,7 +751,7 @@ onUnmounted(() => {
         <div class="spirit-command__diag">
           <span>NODE: 01</span>
           <span>MEM: 64K</span>
-          <span>ARCHIVE: ONLINE</span>
+          <span>SPACE: ONLINE</span>
           <span>SERIAL: 0x7F-SOF-001</span>
           <span>AUTH: PUBLIC</span>
         </div>
@@ -759,7 +759,7 @@ onUnmounted(() => {
         <div class="spirit-command__indicators" aria-label="Machine status indicators">
           <span class="is-online">● ONLINE</span>
           <span class="is-processing">● INDEX READY</span>
-          <span class="is-online">● ARCHIVE MOUNTED</span>
+          <span class="is-online">● SPACE MOUNTED</span>
           <span class="is-online">● SYSTEM ENGINE STABLE</span>
         </div>
       </header>

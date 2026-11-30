@@ -90,7 +90,7 @@ onUnmounted(() => {
 <template>
   <header class="imperial-nav">
     <div class="imperial-nav__bar">
-      <p class="imperial-nav__sigil">SOFRE ARCHIVE</p>
+      <p class="imperial-nav__sigil">SOFRE SPACE</p>
       <button
         v-if="!isMobile"
         class="imperial-nav__spirit"
@@ -101,7 +101,7 @@ onUnmounted(() => {
       >
         <Monitor :size="18" />
       </button>
-      <button class="imperial-nav__toggle" type="button" aria-label="Toggle archive navigation" @click="mobileOpen = !mobileOpen">
+      <button class="imperial-nav__toggle" type="button" aria-label="Toggle space navigation" @click="mobileOpen = !mobileOpen">
         <Menu v-if="!mobileOpen" :size="20" />
         <X v-else :size="20" />
       </button>
@@ -138,7 +138,7 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile archive terminal">
+    <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile space terminal">
       <p class="imperial-nav__mobile-title">+++ MOBILE NAVIGATION +++</p>
       <button
         v-for="section in sections"

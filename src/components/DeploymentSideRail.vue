@@ -201,7 +201,7 @@ onUnmounted(() => {
     <button
       type="button"
       class="deployment-side-rail deployment-side-rail--left"
-      :aria-label="`Open project archive, ${deploymentCount} projects registered`"
+      :aria-label="`Open project space, ${deploymentCount} projects registered`"
       :aria-expanded="isArchiveOpen"
       @click="openArchive($event)"
     >
@@ -215,7 +215,7 @@ onUnmounted(() => {
 
   <Teleport to="body">
     <div v-if="isArchiveOpen" class="deployment-archive" role="dialog" aria-modal="true" aria-labelledby="deployment-archive-title">
-      <button class="deployment-archive__backdrop" type="button" aria-label="Close deployment archive" @click="closeArchive" />
+      <button class="deployment-archive__backdrop" type="button" aria-label="Close deployment space" @click="closeArchive" />
       <section
         ref="archivePanel"
         class="deployment-archive__panel from-left"
@@ -223,8 +223,8 @@ onUnmounted(() => {
       >
         <header class="deployment-archive__header">
           <div class="deployment-archive__title">
-            <p class="deployment-archive__overline">+++ PROJECT ARCHIVE ACCESS GRANTED +++</p>
-              <h2 id="deployment-archive-title">PROJECT ARCHIVE</h2>
+            <p class="deployment-archive__overline">+++ PROJECT SPACE ACCESS GRANTED +++</p>
+              <h2 id="deployment-archive-title">PROJECT SPACE</h2>
             <p>ACTIVE PROJECT REGISTRY</p>
           </div>
           <div class="deployment-archive__header-actions">
@@ -232,7 +232,7 @@ onUnmounted(() => {
               <i :class="{ 'is-spinning': isChecking }" aria-hidden="true">⟳</i>
               {{ isChecking ? 'CHECKING SYSTEMS' : 'REFRESH STATUS' }}
             </button>
-            <button ref="closeButton" type="button" class="deployment-archive__close" aria-label="Close deployment archive" @click="closeArchive">×</button>
+            <button ref="closeButton" type="button" class="deployment-archive__close" aria-label="Close deployment space" @click="closeArchive">×</button>
           </div>
         </header>
 

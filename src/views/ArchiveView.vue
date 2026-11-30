@@ -128,7 +128,7 @@ const sections = [
     id: 'deployments',
     label: 'PROJECTS',
     subtitle: 'Live Status / Project Details',
-    info: 'Current deployment status and archived projects with objectives, architecture, implementation details, and results.',
+    info: 'Current deployment status and project records with objectives, architecture, implementation details, and results.',
   },
   {
     id: 'research',
@@ -196,10 +196,10 @@ useScrollAnimation('.reveal')
 
     <main>
       <section id="hero" class="hero reveal" aria-labelledby="archive-title">
-        <p class="hero__overline">SOFRE ARCHIVE // ENGINEERING</p>
+        <p class="hero__overline">>PERSONAL ENGINEERING SPACE </p>
         <h1 id="archive-title">DUSHKO SOFRONIEVSKI</h1>
-        <p class="hero__designation">BSc • SOFTWARE ENGINEER</p>
-        <p class="hero__secondary">SOFTWARE ENGINEERING GRADUATE</p>
+        <p class="hero__designation">SOFTWARE & AI ENGINEER • PROUD BEETLE OWNER </p>
+        <p class="hero__secondary">CS GRADUATE</p>
         <p class="hero__specialization">BACKEND • INDUSTRIAL AUTOMATION • ARTIFICIAL INTELLIGENCE</p>
 
         <div class="hero__status-layout">

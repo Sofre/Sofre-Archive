@@ -13,7 +13,7 @@ const lines = [
   'IDENTITY .............. VERIFIED',
   'SECURITY .............. AUTHORIZED',
   '',
-  'LOADING ENGINEERING ARCHIVE...',
+  'LOADING ENGINEERING SPACE...',
 ]
 
 const complete = () => {
@@ -41,7 +41,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="archive-boot" role="dialog" aria-label="Archive boot sequence">
+  <div class="archive-boot" role="dialog" aria-label="Space boot sequence">
     <div class="archive-boot__scan" />
     <div class="archive-boot__content">
       <pre class="archive-boot__terminal" aria-live="polite">{{ lines.join('\n') }}</pre>
@@ -49,7 +49,7 @@ onMounted(() => {
         <div class="archive-boot__progress" :style="{ width: `${progress}%` }" />
       </div>
       <p class="archive-boot__status">{{ '█'.repeat(Math.max(1, Math.round(progress / 5))) }} {{ Math.round(progress) }}%</p>
-      <p v-if="progress >= 100" class="archive-boot__granted">ARCHIVE ACCESS GRANTED</p>
+      <p v-if="progress >= 100" class="archive-boot__granted">SPACE ACCESS GRANTED</p>
       <button class="archive-boot__skip" type="button" @click="complete">SKIP BOOT</button>
     </div>
   </div>
