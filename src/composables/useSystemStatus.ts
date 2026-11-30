@@ -16,9 +16,6 @@ const pulseTexts = ['CALIBRATING', 'SYNCED', 'MONITORING', 'STABLE']
 export function useSystemStatus() {
   const now = ref(new Date())
   const pulse = ref('STABLE')
-  const linesWritten = ref(42180)
-  const diagnosticsRuns = ref(143)
-  const fieldDeployments = ref(27)
   let timerId: number | undefined
 
   const lines = computed<StatusLine[]>(() =>
@@ -31,21 +28,18 @@ export function useSystemStatus() {
   )
 
   const metrics = computed<ArchiveMetric[]>(() => [
-    { label: 'CODE LINES WRITTEN', value: linesWritten.value.toLocaleString(), state: 'ok' },
-    { label: 'DIAGRAMS DRAWN', value: '312', state: 'ok' },
-    { label: 'TEXTBOOKS WRITTEN', value: '9', state: 'ok' },
-    { label: 'DIAGNOSTICS RUN', value: diagnosticsRuns.value.toLocaleString(), state: 'ok' },
-    { label: 'PROJECT DEPLOYMENTS', value: fieldDeployments.value.toLocaleString(), state: 'ok' },
-    { label: 'AGENTS ORCHESTRATED', value: '58', state: 'ok' },
+    { label: 'CODE LINES WRITTEN', value: 'RECALABRATING..', state: 'warn' },
+    { label: 'DIAGRAMS DRAWN', value: 'RECALABRATING..', state: 'warn' },
+    { label: 'TEXTBOOKS WRITTEN', value: 'RECALABRATING..', state: 'warn' },
+    { label: 'DIAGNOSTICS RUN', value: 'RECALABRATING..', state: 'warn' },
+    { label: 'PROJECT DEPLOYMENTS', value: 'RECALABRATING..', state: 'warn' },
+    { label: 'AGENTS ORCHESTRATED', value: 'RECALABRATING..', state: 'warn' },
   ])
 
   onMounted(() => {
     timerId = window.setInterval(() => {
       now.value = new Date()
       pulse.value = pulseTexts[Math.floor(Math.random() * pulseTexts.length)]
-      linesWritten.value += Math.floor(Math.random() * 9) + 1
-      diagnosticsRuns.value += Math.random() > 0.7 ? 1 : 0
-      fieldDeployments.value += Math.random() > 0.92 ? 1 : 0
     }, 3200)
   })
 

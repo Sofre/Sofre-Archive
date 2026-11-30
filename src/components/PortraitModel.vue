@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-const dushkoModelUrl = `${import.meta.env.BASE_URL}dushko.glb`
+const dushkoModelUrl = `${import.meta.env.BASE_URL}dushko_buba_color.glb`
 
 const mountEl = ref<HTMLElement | null>(null)
 const loadError = ref(false)
@@ -83,7 +83,7 @@ onMounted(() => {
       model.position.sub(center)
 
       const fittedHeight = Math.max(size.y, 0.01)
-      const scale = 3.2 / fittedHeight
+      const scale = 2.2 / fittedHeight
       model.scale.setScalar(scale)
 
       model.position.y += size.y * scale * 0.08

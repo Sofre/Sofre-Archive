@@ -4,9 +4,8 @@ import SectionHeader from './SectionHeader.vue'
 import { deployments } from '../data/projects'
 
 const primaryDeployments = computed(() => deployments.slice(0, 3))
-const archiveLimit = 2
 const availableArchivedDeployments = computed(() => deployments.slice(3))
-const archivedDeployments = computed(() => deployments.slice(3, 3 + archiveLimit))
+const archivedDeployments = computed(() => deployments.slice(3))
 
 const isLoadingArchive = ref(false)
 const isArchiveWindowOpen = ref(false)
@@ -104,7 +103,7 @@ onUnmounted(() => {
       <p class="deployments__more-label">+++ ADDITIONAL PROJECT RECORDS +++</p>
       <div class="deployments__more-actions">
         <button type="button" class="deployments__open-archive" :disabled="isLoadingArchive" @click="openArchiveWindow">
-          {{ isLoadingArchive ? 'FETCHING ARCHIVE RECORDS...' : 'FETCH MORE DEPLOYMENTS' }}
+          {{ isLoadingArchive ? 'FETCHING ARCHIVE RECORDS...' : 'FETCH MORE PROJECTSS' }}
         </button>
       </div>
     </div>

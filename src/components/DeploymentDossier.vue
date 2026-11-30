@@ -10,8 +10,6 @@ const props = defineProps<{
   checking: boolean
 }>()
 
-const repositoryUrl = computed(() => safeExternalUrl(props.project.repositoryUrl))
-
 const deploymentId = (project: LiveDeployment) => `DEP-${project.id.padStart(3, '0')}`
 
 const deploymentUrl = computed(() => safeExternalUrl(props.project.url))
@@ -29,16 +27,6 @@ function safeExternalUrl(value: string | undefined) {
   }
 }
 
-const checkedAt = computed(() => {
-  if (!props.health?.checkedAt) {
-    return 'Awaiting first check'
-  }
-
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(props.health.checkedAt))
-})
 </script>
 
 <template>
@@ -59,45 +47,22 @@ const checkedAt = computed(() => {
 
     <dl class="deployment-dossier__facts">
       <div>
-        <dt>PROJECT CATEGORY</dt>
-        <dd>{{ project.category || 'NOT RECORDED' }}</dd>
-      </div>
-      <div>
-        <dt>DEPLOYMENT DATE</dt>
-        <dd>{{ project.deploymentDate || 'NOT RECORDED' }}</dd>
-      </div>
-      <div>
-        <dt>LAST HEALTH CHECK</dt>
-        <dd>{{ checkedAt }}</dd>
-      </div>
-      <div>
         <dt>PROJECT URL</dt>
         <dd class="deployment-dossier__url">{{ project.url }}</dd>
       </div>
+      <div>
+        <dt>SSL STATUS</dt>
+        <dd>{{ project.sslStatus || 'NOT RECORDED' }}</dd>
+      </div>
+      <div>
+        <dt>DEPLOYMENT SITE</dt>
+        <dd>{{ project.deploymentSite || 'NOT RECORDED' }}</dd>
+      </div>
     </dl>
-
-    <section class="deployment-dossier__brief">
-      <h4>PROJECT SUMMARY</h4>
-      <p>{{ project.missionBrief || 'Project summary not recorded.' }}</p>
-    </section>
-    <section class="deployment-dossier__brief">
-      <h4>PROJECT DESCRIPTION</h4>
-      <p>{{ project.description || 'Project description not recorded.' }}</p>
-    </section>
-
-    <div v-if="project.technologies?.length" class="deployment-dossier__technologies">
-      <h4>TECHNOLOGY STACK</h4>
-      <ul>
-        <li v-for="technology in project.technologies" :key="technology">{{ technology }}</li>
-      </ul>
-    </div>
-    <p v-else class="deployment-dossier__missing-link">TECHNOLOGY STACK NOT RECORDED</p>
 
     <footer class="deployment-dossier__actions">
       <a v-if="deploymentUrl" :href="deploymentUrl" target="_blank" rel="noreferrer noopener">VISIT PROJECT</a>
       <span v-else class="deployment-dossier__missing-link">ACCESS URL INVALID</span>
-      <a v-if="repositoryUrl" :href="repositoryUrl" target="_blank" rel="noreferrer noopener">SOURCE REPOSITORY</a>
-      <span v-else class="deployment-dossier__missing-link">SOURCE REPOSITORY NOT RECORDED</span>
     </footer>
   </article>
 </template>
