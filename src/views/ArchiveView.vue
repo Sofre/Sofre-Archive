@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveBoot from '../components/ArchiveBoot.vue'
 import ImperialNavigation from '../components/ImperialNavigation.vue'
@@ -13,11 +13,11 @@ import DeploymentSection from '../components/DeploymentSection.vue'
 import DeploymentSideRail from '../components/DeploymentSideRail.vue'
 import ResearchArchive from '../components/ResearchArchive.vue'
 import TransmissionPanel from '../components/TransmissionPanel.vue'
-import PortraitModel from '../components/PortraitModel.vue'
 import { useArchiveBoot } from '../composables/useArchiveBoot'
 import { useParallax } from '../composables/useParallax'
 import { useScrollAnimation } from '../composables/useScrollAnimation'
 
+const PortraitModel = defineAsyncComponent(() => import('../components/PortraitModel.vue'))
 const route = useRoute()
 const { isBootVisible, completeBoot } = useArchiveBoot()
 
@@ -336,6 +336,8 @@ const refreshScrollAnimations = useScrollAnimation('.reveal')
                 class="academic-feature__image"
                 src="https://uacs.edu.mk/glide/containers/images/capstone-projects-%28cover%29-%281%29.webp/259bc09c0a7f998c7c3be343d92a2941/capstone-projects-%28cover%29-%281%29.webp"
                 alt="Best Capstone Projects 2025/2026 cover"
+                loading="lazy"
+                decoding="async"
               />
               <span class="academic-feature__content">
                 <span class="academic-feature__meta">UACS FEATURE · 12 NOVEMBER 2026</span>
