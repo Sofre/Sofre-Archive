@@ -14,22 +14,6 @@ import { serviceHistory } from '../data/experience'
     <div class="service-timeline__line" />
     <article v-for="record in serviceHistory" :key="record.id" class="service-timeline__entry">
       <div class="service-timeline__marker" aria-hidden="true" />
-      <a
-        v-if="record.previewUrl"
-        class="service-timeline__preview"
-        :href="record.previewUrl"
-        target="_blank"
-        rel="noreferrer noopener"
-        :aria-label="`Visit ${record.organization}`"
-      >
-        <img
-          v-if="record.logoUrl"
-          class="service-timeline__logo"
-          :src="record.logoUrl"
-          :alt="`${record.organization} logo`"
-          loading="lazy"
-        />
-      </a>
       <p class="service-timeline__code">+++ EXPERIENCE RECORD {{ record.id }} +++</p>
       <h3 id="campaigns-title">{{ record.title }}</h3>
       <p class="service-timeline__org">{{ record.organization }}</p>
@@ -52,6 +36,18 @@ import { serviceHistory } from '../data/experience'
       <ul>
         <li v-for="item in record.achievements" :key="item">{{ item }}</li>
       </ul>
+
+      <div v-if="record.previewUrl" class="service-timeline__actions">
+        <a
+          class="service-timeline__link"
+          :href="record.previewUrl"
+          target="_blank"
+          rel="noreferrer noopener"
+          :aria-label="`Visit ${record.organization} website`"
+        >
+          {{ record.organization }} — Visit Website ↗
+        </a>
+      </div>
     </article>
   </section>
 </template>

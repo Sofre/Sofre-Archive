@@ -29,5 +29,24 @@ import SectionHeader from './SectionHeader.vue'
         </ul>
       </div>
     </article>
+
+    <article class="research__publication" aria-labelledby="multi-agent-research-title">
+      <div class="research__publication-header">
+        <p class="research__label">IHCONCS 2026 CONFERENCE PAPER</p>
+      </div>
+
+      <h3 id="multi-agent-research-title">Multi-Agent LLM Conflict Simulation with Safety Constraints</h3>
+
+      <div class="research__body">
+        <ul class="research__list">
+          <li>
+            Authored for the IHCONCS 2026 Conference, this paper presents an LLM-driven simulation with autonomous country agents.
+          </li>
+          <li>
+            The deterministic engine validates LLM-generated actions against predefined world constraints before they change simulation state.
+          </li>
+        </ul>
+      </div>
+    </article>
   </section>
 </template>

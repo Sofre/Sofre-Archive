@@ -129,16 +129,24 @@ const refreshHealth = async (manual = false) => {
   }
 }
 
-const openArchive = async (event: MouseEvent) => {
-  if (event.currentTarget instanceof HTMLButtonElement) {
-    lastTrigger.value = event.currentTarget
-  }
-
+const openArchive = async (trigger: HTMLButtonElement | null) => {
+  lastTrigger.value = trigger
   previousBodyOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'
   isArchiveOpen.value = true
   await nextTick()
   closeButton.value?.focus()
+}
+
+const openArchiveFromRail = (event: MouseEvent) => {
+  const trigger = event.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null
+  void openArchive(trigger)
+}
+
+const openArchiveFromMenu = (event: Event) => {
+  if (event instanceof CustomEvent && event.detail instanceof HTMLButtonElement) {
+    void openArchive(event.detail)
+  }
 }
 
 const closeArchive = () => {
@@ -183,6 +191,7 @@ onMounted(() => {
   }
 
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('open-deployment-registry', openArchiveFromMenu)
 })
 
 onUnmounted(() => {
@@ -193,6 +202,7 @@ onUnmounted(() => {
   }
 
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('open-deployment-registry', openArchiveFromMenu)
 })
 </script>
 
@@ -203,7 +213,7 @@ onUnmounted(() => {
       class="deployment-side-rail deployment-side-rail--left"
       :aria-label="`Open project space, ${deploymentCount} projects registered`"
       :aria-expanded="isArchiveOpen"
-      @click="openArchive($event)"
+      @click="openArchiveFromRail($event)"
     >
       <span class="deployment-side-rail__cog" aria-hidden="true">⚙</span>
       <span class="deployment-side-rail__label">DEPLOY</span>

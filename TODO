@@ -1,5 +1,7 @@
-# Set deploy railway to deploy button in menu bar for phones
-# Set the links below the sections
-# for best capstone remove text and just image 
+# Set deploy railway to deploy button in menu bar for phones only 
+# Set the links for jobs  below the sections for mobile phones only 
+# for best capstone remove text and just image for mobile phones only
+# Remove terminal usage for mobile phones and tablets
+# Add in a new way toa accsess for mobiles and tables. Now instead of all section on homepage each link clears state and shows per section
 # See how to decrease memory usage
 # Set loading bar to glb file

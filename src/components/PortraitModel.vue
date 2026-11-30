@@ -6,6 +6,8 @@ const dushkoModelUrl = `${import.meta.env.BASE_URL}dushko_buba_color.glb`
 
 const mountEl = ref<HTMLElement | null>(null)
 const loadError = ref(false)
+const isModelLoading = ref(true)
+const loadProgress = ref<number | null>(null)
 
 let renderer: THREE.WebGLRenderer | null = null
 let scene: THREE.Scene | null = null
@@ -13,6 +15,37 @@ let camera: THREE.PerspectiveCamera | null = null
 let model: THREE.Group | null = null
 let frameId = 0
 let resizeObserver: ResizeObserver | null = null
+
+const disposeModelAssets = () => {
+  if (!model) {
+    return
+  }
+
+  const geometries = new Set<THREE.BufferGeometry>()
+  const materials = new Set<THREE.Material>()
+  const textures = new Set<THREE.Texture>()
+
+  model.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) {
+      return
+    }
+
+    geometries.add(object.geometry)
+    const meshMaterials = Array.isArray(object.material) ? object.material : [object.material]
+    meshMaterials.forEach((material) => {
+      materials.add(material)
+      Object.values(material).forEach((value) => {
+        if (value instanceof THREE.Texture) {
+          textures.add(value)
+        }
+      })
+    })
+  })
+
+  geometries.forEach((geometry) => geometry.dispose())
+  textures.forEach((texture) => texture.dispose())
+  materials.forEach((material) => material.dispose())
+}
 
 const render = () => {
   if (!renderer || !scene || !camera) {
@@ -73,6 +106,8 @@ onMounted(() => {
   new GLTFLoader().load(
     dushkoModelUrl,
     (gltf) => {
+      isModelLoading.value = false
+      loadProgress.value = 100
       model = gltf.scene
       scene?.add(model)
 
@@ -90,8 +125,13 @@ onMounted(() => {
       model.rotation.y = -0.18
       render()
     },
-    undefined,
+    (event) => {
+      loadProgress.value = event.total > 0
+        ? Math.min(100, Math.round((event.loaded / event.total) * 100))
+        : null
+    },
     () => {
+      isModelLoading.value = false
       loadError.value = true
     },
   )
@@ -100,6 +140,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.cancelAnimationFrame(frameId)
   resizeObserver?.disconnect()
+  disposeModelAssets()
 
   if (renderer) {
     renderer.dispose()
@@ -114,7 +155,25 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="mountEl" class="portrait-model" role="img" aria-label="Interactive 3D portrait of Dushko Sofronievski">
+  <div ref="mountEl" class="portrait-model" role="group" aria-label="Interactive 3D portrait of Dushko Sofronievski">
+    <div v-if="isModelLoading && !loadError" class="portrait-model__loading" role="status">
+      <span class="portrait-model__loading-label">LOADING 3D PORTRAIT</span>
+      <div
+        class="portrait-model__progress"
+        role="progressbar"
+        aria-label="3D portrait download progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="loadProgress ?? undefined"
+      >
+        <span
+          class="portrait-model__progress-fill"
+          :class="{ 'is-indeterminate': loadProgress === null }"
+          :style="loadProgress === null ? undefined : { width: `${loadProgress}%` }"
+        />
+      </div>
+      <span v-if="loadProgress !== null" class="portrait-model__loading-value">{{ loadProgress }}%</span>
+    </div>
     <span v-if="loadError" class="portrait-model__error">3D PORTRAIT OFFLINE</span>
   </div>
 </template>

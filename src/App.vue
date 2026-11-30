@@ -16,7 +16,7 @@ const stage = ref<Stage>('legacy-boot')
 const mode = ref<InterfaceMode>('gui')
 const bootLines = ref<string[]>([])
 const savedMode = ref<InterfaceMode | null>(null)
-const isMobile = ref(false)
+const isCompact = ref(false)
 let mobileQueryList: MediaQueryList | null = null
 
 const bootScript = [
@@ -32,12 +32,17 @@ const bootScript = [
   'SYSTEM READY',
 ]
 
-const isTerminalMode = computed(() => stage.value === 'ready' && mode.value === 'terminal')
-const canUseTerminalMode = computed(() => !isMobile.value)
+const canUseTerminalMode = computed(() => !isCompact.value)
+const isTerminalMode = computed(() => stage.value === 'ready' && mode.value === 'terminal' && canUseTerminalMode.value)
 const showMobileSwitchBar = computed(() => false)
 
-const updateIsMobile = () => {
-  isMobile.value = window.matchMedia('(max-width: 720px)').matches
+const updateIsCompact = () => {
+  isCompact.value = window.matchMedia('(max-width: 1024px)').matches
+
+  if (isCompact.value && mode.value === 'terminal') {
+    mode.value = 'gui'
+    persistMode('gui')
+  }
 }
 
 const persistMode = (value: InterfaceMode) => {
@@ -54,6 +59,10 @@ const runBootSequence = () => {
       bootLines.value.push(line)
       if (index === bootScript.length - 1) {
         window.setTimeout(() => {
+          if (savedMode.value === 'terminal' && isCompact.value) {
+            savedMode.value = 'gui'
+          }
+
           if (savedMode.value) {
             mode.value = savedMode.value
             stage.value = 'ready'
@@ -73,7 +82,7 @@ const handleLegacyBootComplete = () => {
 }
 
 const switchToTerminal = () => {
-  if (isMobile.value) {
+  if (isCompact.value) {
     mode.value = 'gui'
     persistMode('gui')
     stage.value = 'ready'
@@ -113,9 +122,9 @@ const handleResetInterfaceRequest = () => {
 }
 
 onMounted(() => {
-  updateIsMobile()
-  mobileQueryList = window.matchMedia('(max-width: 720px)')
-  mobileQueryList.addEventListener('change', updateIsMobile)
+  mobileQueryList = window.matchMedia('(max-width: 1024px)')
+  updateIsCompact()
+  mobileQueryList.addEventListener('change', updateIsCompact)
 
   window.addEventListener('open-spirit-command', handleSpiritCommandRequest)
   window.addEventListener('open-mechanicus-interface', handleMechanicusInterfaceRequest)
@@ -126,13 +135,13 @@ onMounted(() => {
     savedMode.value = 'gui'
   }
 
-  if (saved === 'terminal' && !isMobile.value) {
+  if (saved === 'terminal' && !isCompact.value) {
     savedMode.value = 'terminal'
   }
 })
 
 onUnmounted(() => {
-  mobileQueryList?.removeEventListener('change', updateIsMobile)
+  mobileQueryList?.removeEventListener('change', updateIsCompact)
   window.removeEventListener('open-spirit-command', handleSpiritCommandRequest)
   window.removeEventListener('open-mechanicus-interface', handleMechanicusInterfaceRequest)
   window.removeEventListener('reset-interface-protocol', handleResetInterfaceRequest)
@@ -152,7 +161,7 @@ onUnmounted(() => {
 
       <div v-else class="os-gui-wrap">
         <button
-          v-if="!isMobile"
+          v-if="!isCompact"
           type="button"
           class="os-spirit-button"
           aria-label="Enter terminal mode"

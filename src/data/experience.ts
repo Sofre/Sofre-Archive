@@ -8,7 +8,6 @@ export type CampaignRecord = {
   responsibilities: string[]
   achievements: string[]
   previewUrl?: string
-  logoUrl?: string
 }
 
 export const serviceHistory: CampaignRecord[] = [
@@ -17,7 +16,6 @@ export const serviceHistory: CampaignRecord[] = [
     title: 'Backend AI Engineer',
     organization: 'FlyRank AI',
     previewUrl: 'https://flyrank.ai/',
-    logoUrl: '/logos/flyrank.svg',
     period: 'October 2026 – Present',
     domain: 'AI Systems and Backend Engineering',
     systems: ['FastAPI', 'Pydantic', 'REST APIs', 'Claude', 'Prompt Optimization', 'AI Fluency'],
@@ -35,7 +33,6 @@ export const serviceHistory: CampaignRecord[] = [
     title: 'Academy Instructor',
     organization: 'Meerkat Academy',
     previewUrl: 'https://skopje.meerkat.mk/',
-    logoUrl: '/logos/meerkat.svg',
     period: 'September 2026 – Present',
     domain: 'Technical Education',
     systems: ['Artificial Intelligence', 'Cybersecurity', 'Game Development', 'C++', 'Programming', 'Curriculum Development'],
@@ -55,7 +52,6 @@ export const serviceHistory: CampaignRecord[] = [
     title: 'Automation Engineer Intern',
     organization: 'SisKon',
     previewUrl: 'https://siskon.com.mk/',
-    logoUrl: '/logos/siskon.png',
     period: 'June 2025 – September 2025',
     domain: 'Industrial Automation',
     systems: ['PLC Programming', 'Ladder Logic (LAD)', 'Function Block (FBD)', 'Siemens Step 7', 'TIA Portal', 'SCADA', 'WinCC'],

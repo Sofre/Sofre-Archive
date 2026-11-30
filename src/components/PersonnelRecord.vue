@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import SectionHeader from './SectionHeader.vue'
 
 const terminalLines = [
@@ -23,13 +23,21 @@ const terminalLines = [
 
 const typedTerminalLines = ref<string[]>(Array(terminalLines.length).fill(''))
 const typingFinished = ref(false)
+let typingTimer: number | undefined
+
+const scheduleTyping = (callback: () => void, delay: number) => {
+  typingTimer = window.setTimeout(() => {
+    typingTimer = undefined
+    callback()
+  }, delay)
+}
 
 const typeTerminalLine = (lineIndex: number, charIndex = 0) => {
   const target = terminalLines[lineIndex]
 
   if (charIndex > target.length) {
     if (lineIndex < terminalLines.length - 1) {
-      window.setTimeout(() => {
+      scheduleTyping(() => {
         typeTerminalLine(lineIndex + 1, 0)
       }, 120 + Math.random() * 180)
       return
@@ -48,7 +56,7 @@ const typeTerminalLine = (lineIndex: number, charIndex = 0) => {
 
   if (charIndex >= target.length) {
     if (lineIndex < terminalLines.length - 1) {
-      window.setTimeout(() => {
+      scheduleTyping(() => {
         typeTerminalLine(lineIndex + 1, 0)
       }, 120 + Math.random() * 180)
     } else {
@@ -57,7 +65,7 @@ const typeTerminalLine = (lineIndex: number, charIndex = 0) => {
     return
   }
 
-  window.setTimeout(() => {
+  scheduleTyping(() => {
     typeTerminalLine(lineIndex, charIndex + 1)
   }, delay)
 }
@@ -72,6 +80,12 @@ onMounted(() => {
   }
 
   typeTerminalLine(0, 0)
+})
+
+onUnmounted(() => {
+  if (typingTimer !== undefined) {
+    window.clearTimeout(typingTimer)
+  }
 })
 </script>
 

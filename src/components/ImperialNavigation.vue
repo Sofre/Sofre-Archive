@@ -6,15 +6,28 @@ type NavSection = { id: string; label: string; subtitle: string; info: string }
 
 const props = defineProps<{
   sections: NavSection[]
+  selectedSection: string
+}>()
+const emit = defineEmits<{
+  'select-section': [sectionId: string]
 }>()
 
 const active = ref('hero')
 const mobileOpen = ref(false)
 const mobileSystemControlOpen = ref(false)
-const isMobile = ref(false)
+const isCompact = ref(false)
+const isPhone = ref(false)
+let compactQueryList: MediaQueryList | null = null
+let phoneQueryList: MediaQueryList | null = null
 
-const updateIsMobile = () => {
-  isMobile.value = window.matchMedia('(max-width: 720px)').matches
+const updateDeviceSizes = () => {
+  const wasCompact = isCompact.value
+  isCompact.value = window.matchMedia('(max-width: 1024px)').matches
+  isPhone.value = window.matchMedia('(max-width: 768px)').matches
+
+  if (isCompact.value && !wasCompact) {
+    mobileSystemControlOpen.value = false
+  }
 }
 
 const updateActiveSection = () => {
@@ -51,8 +64,19 @@ const scrollToSection = (id: string) => {
   mobileOpen.value = false
 }
 
+const selectSection = (id: string) => {
+  emit('select-section', id)
+  mobileOpen.value = false
+}
+
+const openDeploymentRegistry = (event: MouseEvent) => {
+  if (event.currentTarget instanceof HTMLButtonElement) {
+    window.dispatchEvent(new CustomEvent('open-deployment-registry', { detail: event.currentTarget }))
+  }
+}
+
 const openSpiritCommand = () => {
-  if (isMobile.value) {
+  if (isCompact.value) {
     mobileSystemControlOpen.value = false
     return
   }
@@ -73,17 +97,21 @@ const resetInterface = () => {
 }
 
 onMounted(() => {
-  updateIsMobile()
+  compactQueryList = window.matchMedia('(max-width: 1024px)')
+  phoneQueryList = window.matchMedia('(max-width: 768px)')
+  updateDeviceSizes()
   updateActiveSection()
   window.addEventListener('scroll', updateActiveSection, { passive: true })
   window.addEventListener('resize', updateActiveSection)
-  window.addEventListener('resize', updateIsMobile)
+  compactQueryList.addEventListener('change', updateDeviceSizes)
+  phoneQueryList.addEventListener('change', updateDeviceSizes)
 })
 
 onUnmounted(() => {
+  compactQueryList?.removeEventListener('change', updateDeviceSizes)
+  phoneQueryList?.removeEventListener('change', updateDeviceSizes)
   window.removeEventListener('scroll', updateActiveSection)
   window.removeEventListener('resize', updateActiveSection)
-  window.removeEventListener('resize', updateIsMobile)
 })
 </script>
 
@@ -92,7 +120,16 @@ onUnmounted(() => {
     <div class="imperial-nav__bar">
       <p class="imperial-nav__sigil">SOFRE SPACE</p>
       <button
-        v-if="!isMobile"
+        v-if="isPhone"
+        class="imperial-nav__deploy"
+        type="button"
+        aria-label="Open deployment status"
+        @click="openDeploymentRegistry"
+      >
+        DEPLOY
+      </button>
+      <button
+        v-if="!isCompact"
         class="imperial-nav__spirit"
         type="button"
         aria-label="Enter terminal mode"
@@ -127,7 +164,7 @@ onUnmounted(() => {
       <button type="button" class="imperial-nav__system-item" @click="setMechanicusInterface">
         PORTFOLIO INTERFACE
       </button>
-      <button v-if="!isMobile" type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
+      <button v-if="!isCompact" type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
         TERMINAL MODE
       </button>
       <button type="button" class="imperial-nav__system-item" @click="mobileSystemControlOpen = false">
@@ -138,15 +175,15 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile space terminal">
+    <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile section navigation">
       <p class="imperial-nav__mobile-title">+++ MOBILE NAVIGATION +++</p>
       <button
         v-for="section in sections"
         :key="`m-${section.id}`"
         class="imperial-nav__mobile-item"
-        :class="{ 'is-active': active === section.id }"
+        :class="{ 'is-active': props.selectedSection === section.id }"
         type="button"
-        @click="scrollToSection(section.id)"
+        @click="selectSection(section.id)"
       >
         <span>{{ section.label }}</span>
         <small>{{ section.subtitle }}</small>
