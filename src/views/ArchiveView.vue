@@ -136,9 +136,9 @@ const sections = [
   },
   {
     id: 'sofre-ecosystem',
-    label: 'ECOSYSTEM',
+    label: 'SPANEL',
     subtitle: 'Connected tools and platforms',
-    info: 'A new technology ecosystem from Sofre, coming soon.',
+    info: 'Connected tools and services for this page.',
   },
   {
     id: 'deployments',

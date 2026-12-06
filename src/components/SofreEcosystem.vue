@@ -120,9 +120,9 @@ const updateCompactMode = (event: MediaQueryListEvent) => {
 <template>
   <section id="sofre-ecosystem" class="sofre-ecosystem section reveal" aria-label="Sofre ecosystem">
     <SectionHeader
-      overline="ECOSYSTEM"
-      title="SOFRE ECOSYSTEM"
-      subtitle="A connected suite of tools and services that run this ecosystem."
+      overline="SPANEL"
+      title="SOFRE PLATFORM"
+      subtitle="A connected suite of tools and services that run this page."
     />
 
     <div class="sofre-ecosystem__cards">

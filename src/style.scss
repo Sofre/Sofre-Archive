@@ -3151,10 +3151,15 @@ main {
   .hero__status-layout,
   .personnel-record__plate,
   .wargear__domains,
+  .sofre-ecosystem__cards,
   .deployments__grid,
   .research__layout,
   .research__graph {
     grid-template-columns: 1fr;
+  }
+
+  .sofre-ecosystem__card {
+    width: 100%;
   }
 
   .hero__portrait,
