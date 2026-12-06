@@ -11,6 +11,7 @@ type EcosystemCard = {
   imageAlt: string
   action: 'terminal' | 'deployments' | 'external' | 'coming-soon'
   imageLabel?: string
+  imageLabelTone?: 'research'
   href?: string
   statusSource: 'frontend' | 'service'
 }
@@ -47,7 +48,7 @@ const cards: Record<string, EcosystemCard> = {
   transmissionService: {
     id: 'transmissionService',
     title: 'Transmission Service',
-    description: 'Coming soon to the Sofre ecosystem.',
+    description: 'Coming soon to the platform.',
     image: '/ecosystem/transmission-service.svg',
     imageAlt: '',
     imageLabel: 'COMING SOON',
@@ -57,10 +58,33 @@ const cards: Record<string, EcosystemCard> = {
   silicaAnimusService: {
     id: 'silicaAnimusService',
     title: 'Silica Animus Service',
-    description: 'Coming soon to the Sofre ecosystem.',
+    description: 'In Research and Development.',
     image: '/ecosystem/silica-animus-service.svg',
     imageAlt: '',
-    imageLabel: 'COMING SOON',
+    imageLabel: 'R&D',
+    imageLabelTone: 'research',
+    action: 'coming-soon',
+    statusSource: 'service',
+  },
+  archivum: {
+    id: 'archivum',
+    title: 'Archivum',
+    description: 'In Research and Development.',
+    image: '/ecosystem/archivum.svg',
+    imageAlt: '',
+    imageLabel: 'R&D',
+    imageLabelTone: 'research',
+    action: 'coming-soon',
+    statusSource: 'service',
+  },
+  auspex: {
+    id: 'auspex',
+    title: 'Auspex',
+    description: 'In Research and Development.',
+    image: '/ecosystem/auspex.svg',
+    imageAlt: '',
+    imageLabel: 'R&D',
+    imageLabelTone: 'research',
     action: 'coming-soon',
     statusSource: 'service',
   },
@@ -138,7 +162,11 @@ const updateCompactMode = (event: MediaQueryListEvent) => {
         >
           <span class="sofre-ecosystem__visual">
             <img class="sofre-ecosystem__image" :src="card.image" :alt="card.imageAlt" loading="lazy" />
-            <span v-if="card.imageLabel" class="sofre-ecosystem__image-label">{{ card.imageLabel }}</span>
+            <span
+              v-if="card.imageLabel"
+              class="sofre-ecosystem__image-label"
+              :class="{ 'is-research': card.imageLabelTone === 'research' }"
+            >{{ card.imageLabel }}</span>
           </span>
           <span class="sofre-ecosystem__card-content">
             <strong class="sofre-ecosystem__card-title">{{ card.title }}</strong>
@@ -160,7 +188,11 @@ const updateCompactMode = (event: MediaQueryListEvent) => {
         >
           <span class="sofre-ecosystem__visual">
             <img class="sofre-ecosystem__image" :src="card.image" :alt="card.imageAlt" loading="lazy" />
-            <span v-if="card.imageLabel" class="sofre-ecosystem__image-label">{{ card.imageLabel }}</span>
+            <span
+              v-if="card.imageLabel"
+              class="sofre-ecosystem__image-label"
+              :class="{ 'is-research': card.imageLabelTone === 'research' }"
+            >{{ card.imageLabel }}</span>
           </span>
           <span class="sofre-ecosystem__card-content">
             <strong class="sofre-ecosystem__card-title">{{ card.title }}</strong>

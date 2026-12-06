@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="auspex" x1="120" y1="28" x2="520" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24190f"/>
+      <stop offset="1" stop-color="#090a08"/>
+    </linearGradient>
+  </defs>
+  <path d="M92 34h456v212H92z" fill="#090a08" stroke="#76613a" stroke-width="2"/>
+  <path d="M110 52h420v176H110z" fill="url(#auspex)" stroke="#39301e"/>
+  <circle cx="320" cy="140" r="67" stroke="#9d6a36" stroke-width="2"/>
+  <circle cx="320" cy="140" r="43" stroke="#ff9a43" stroke-width="3"/>
+  <circle cx="320" cy="140" r="12" fill="#ff9a43"/>
+  <path d="M320 65v44m0 62v44m-75-75h44m62 0h44m-128-53 31 31m44 44 31 31m0-106-31 31m-44 44-31 31" stroke="#c28c54" stroke-width="3" opacity=".8"/>
+</svg>
