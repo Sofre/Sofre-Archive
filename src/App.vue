@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterView } from 'vue-router'
-import { Monitor } from '@lucide/vue'
 import ArchiveBoot from './components/ArchiveBoot.vue'
 import SpiritCommandTerminal from './components/SpiritCommandTerminal.vue'
 import { portfolioData } from './data/portfolio'
@@ -160,16 +159,6 @@ onUnmounted(() => {
       <SpiritCommandTerminal v-if="isTerminalMode" :portfolio="portfolioData" @switch-gui="switchToGui" />
 
       <div v-else class="os-gui-wrap">
-        <button
-          v-if="!isCompact"
-          type="button"
-          class="os-spirit-button"
-          aria-label="Enter terminal mode"
-          title="Terminal Mode"
-          @click="switchToTerminal"
-        >
-          <Monitor :size="22" aria-hidden="true" />
-        </button>
         <RouterView />
 
         <div v-if="showMobileSwitchBar" class="os-mobile-switch" role="region" aria-label="Mobile system control">

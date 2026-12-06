@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="90" y1="24" x2="540" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2a2111"/>
+      <stop offset="1" stop-color="#0b0b08"/>
+    </linearGradient>
+  </defs>
+  <path d="M104 34h432v212H104z" fill="#090a08" stroke="#756338" stroke-width="2"/>
+  <path d="M120 50h400v180H120z" fill="url(#panel)" stroke="#3b3421"/>
+  <path d="M152 83h138v114H152zM306 83h182v50H306zM306 147h182v50H306z" fill="#11130e" stroke="#5d5030" stroke-width="2"/>
+  <circle cx="177" cy="108" r="7" fill="#39ff88"/>
+  <path d="M196 108h70m-70 18h48" stroke="#a8945e" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="328" cy="108" r="6" fill="#39ff88"/>
+  <path d="M348 108h105m-105 15h73" stroke="#8e8054" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="328" cy="172" r="6" fill="#39ff88"/>
+  <path d="M348 172h105m-105 15h73" stroke="#8e8054" stroke-linecap="round" stroke-width="4"/>
+</svg>

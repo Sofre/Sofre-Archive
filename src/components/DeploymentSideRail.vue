@@ -32,26 +32,6 @@ const statusCounts = computed(() => {
   }
 })
 
-const railStatus = computed(() => {
-  if (!liveDeployments.length) {
-    return 'unregistered'
-  }
-
-  if (isChecking.value && !lastUpdated.value) {
-    return 'checking'
-  }
-
-  if (statusCounts.value.offline) {
-    return 'offline'
-  }
-
-  if (statusCounts.value.maintenance) {
-    return 'maintenance'
-  }
-
-  return statusCounts.value.live === liveDeployments.length ? 'live' : 'unknown'
-})
-
 const formatTimestamp = (value: string) => {
   if (!value) {
     return liveDeployments.length ? 'AWAITING FIRST CHECK' : 'NO CONFIGURED TARGETS'
@@ -138,11 +118,6 @@ const openArchive = async (trigger: HTMLButtonElement | null) => {
   closeButton.value?.focus()
 }
 
-const openArchiveFromRail = (event: MouseEvent) => {
-  const trigger = event.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null
-  void openArchive(trigger)
-}
-
 const openArchiveFromMenu = (event: Event) => {
   if (event instanceof CustomEvent && event.detail instanceof HTMLButtonElement) {
     void openArchive(event.detail)
@@ -207,22 +182,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="deployment-side-rails">
-    <button
-      type="button"
-      class="deployment-side-rail deployment-side-rail--left"
-      :aria-label="`Open project space, ${deploymentCount} projects registered`"
-      :aria-expanded="isArchiveOpen"
-      @click="openArchiveFromRail($event)"
-    >
-      <span class="deployment-side-rail__cog" aria-hidden="true">⚙</span>
-      <span class="deployment-side-rail__label">DEPLOY</span>
-      <span class="deployment-side-rail__counter">{{ deploymentCount }}</span>
-      <span class="deployment-side-rail__indicator" :class="`is-${railStatus}`" aria-hidden="true"><i /></span>
-    </button>
-
-  </div>
-
   <Teleport to="body">
     <div v-if="isArchiveOpen" class="deployment-archive" role="dialog" aria-modal="true" aria-labelledby="deployment-archive-title">
       <button class="deployment-archive__backdrop" type="button" aria-label="Close deployment space" @click="closeArchive" />

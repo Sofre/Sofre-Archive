@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Menu, Monitor, X } from '@lucide/vue'
+import { Menu, X } from '@lucide/vue'
+import sofreFavicon from '../assets/sofre-favicon.svg'
 
 type NavSection = { id: string; label: string; subtitle: string; info: string }
 
@@ -14,21 +15,7 @@ const emit = defineEmits<{
 
 const active = ref('hero')
 const mobileOpen = ref(false)
-const mobileSystemControlOpen = ref(false)
-const isCompact = ref(false)
-const isPhone = ref(false)
-let compactQueryList: MediaQueryList | null = null
-let phoneQueryList: MediaQueryList | null = null
-
-const updateDeviceSizes = () => {
-  const wasCompact = isCompact.value
-  isCompact.value = window.matchMedia('(max-width: 1024px)').matches
-  isPhone.value = window.matchMedia('(max-width: 768px)').matches
-
-  if (isCompact.value && !wasCompact) {
-    mobileSystemControlOpen.value = false
-  }
-}
+const navigationOpen = ref(false)
 
 const updateActiveSection = () => {
   const viewportCenter = window.innerHeight * 0.38
@@ -69,80 +56,50 @@ const selectSection = (id: string) => {
   mobileOpen.value = false
 }
 
-const openDeploymentRegistry = (event: MouseEvent) => {
-  if (event.currentTarget instanceof HTMLButtonElement) {
-    window.dispatchEvent(new CustomEvent('open-deployment-registry', { detail: event.currentTarget }))
+const handleNavigationFocusOut = (event: FocusEvent) => {
+  const nextTarget = event.relatedTarget
+  const navigation = event.currentTarget
+  if (!(navigation instanceof HTMLElement) || !(nextTarget instanceof Node) || !navigation.contains(nextTarget)) {
+    navigationOpen.value = false
   }
-}
-
-const openSpiritCommand = () => {
-  if (isCompact.value) {
-    mobileSystemControlOpen.value = false
-    return
-  }
-
-  window.dispatchEvent(new CustomEvent('open-spirit-command'))
-  mobileSystemControlOpen.value = false
-}
-
-const setMechanicusInterface = () => {
-  window.dispatchEvent(new CustomEvent('open-mechanicus-interface'))
-  mobileSystemControlOpen.value = false
-}
-
-const resetInterface = () => {
-  window.dispatchEvent(new CustomEvent('reset-interface-protocol'))
-  mobileSystemControlOpen.value = false
-  mobileOpen.value = false
 }
 
 onMounted(() => {
-  compactQueryList = window.matchMedia('(max-width: 1024px)')
-  phoneQueryList = window.matchMedia('(max-width: 768px)')
-  updateDeviceSizes()
   updateActiveSection()
   window.addEventListener('scroll', updateActiveSection, { passive: true })
   window.addEventListener('resize', updateActiveSection)
-  compactQueryList.addEventListener('change', updateDeviceSizes)
-  phoneQueryList.addEventListener('change', updateDeviceSizes)
 })
 
 onUnmounted(() => {
-  compactQueryList?.removeEventListener('change', updateDeviceSizes)
-  phoneQueryList?.removeEventListener('change', updateDeviceSizes)
   window.removeEventListener('scroll', updateActiveSection)
   window.removeEventListener('resize', updateActiveSection)
 })
 </script>
 
 <template>
-  <header class="imperial-nav">
+  <header
+    class="imperial-nav"
+    :class="{ 'is-expanded': navigationOpen }"
+    @mouseleave="navigationOpen = false"
+    @focusout="handleNavigationFocusOut"
+    @keydown.esc="navigationOpen = false"
+  >
+    <a
+      class="imperial-nav__logo"
+      href="#hero"
+      aria-label="Sofre Space home"
+      @mouseenter="navigationOpen = true"
+      @focus="navigationOpen = true"
+    >
+      <img :src="sofreFavicon" alt="" />
+    </a>
+    <button class="imperial-nav__toggle" type="button" aria-label="Toggle space navigation" @click="mobileOpen = !mobileOpen">
+      <Menu v-if="!mobileOpen" :size="20" />
+      <X v-else :size="20" />
+    </button>
     <div class="imperial-nav__bar">
       <p class="imperial-nav__sigil">SOFRE SPACE</p>
-      <button
-        v-if="isPhone"
-        class="imperial-nav__deploy"
-        type="button"
-        aria-label="Open deployed projects"
-        @click="openDeploymentRegistry"
-      >
-        DEPLOYMENT
-      </button>
-      <button
-        v-if="!isCompact"
-        class="imperial-nav__spirit"
-        type="button"
-        aria-label="Enter terminal mode"
-        title="System Control"
-        @click="mobileSystemControlOpen = !mobileSystemControlOpen"
-      >
-        <Monitor :size="18" />
-      </button>
-      <button class="imperial-nav__toggle" type="button" aria-label="Toggle space navigation" @click="mobileOpen = !mobileOpen">
-        <Menu v-if="!mobileOpen" :size="20" />
-        <X v-else :size="20" />
-      </button>
-      <nav class="imperial-nav__desktop" aria-label="Primary navigation">
+      <nav id="primary-navigation" class="imperial-nav__desktop" aria-label="Primary navigation">
         <button
           v-for="section in sections"
           :key="section.id"
@@ -157,22 +114,6 @@ onUnmounted(() => {
           <span class="imperial-nav__tooltip" role="note">{{ section.info }}</span>
         </button>
       </nav>
-    </div>
-
-    <div v-if="mobileSystemControlOpen" class="imperial-nav__system-control" role="dialog" aria-label="System control panel">
-      <p class="imperial-nav__system-title">SYSTEM CONTROL</p>
-      <button type="button" class="imperial-nav__system-item" @click="setMechanicusInterface">
-        PORTFOLIO INTERFACE
-      </button>
-      <button v-if="!isCompact" type="button" class="imperial-nav__system-item" @click="openSpiritCommand">
-        TERMINAL MODE
-      </button>
-      <button type="button" class="imperial-nav__system-item" @click="mobileSystemControlOpen = false">
-        SYSTEM STATUS: ONLINE
-      </button>
-      <button type="button" class="imperial-nav__system-item imperial-nav__system-item--danger" @click="resetInterface">
-        RESET INTERFACE
-      </button>
     </div>
 
     <div v-if="mobileOpen" class="imperial-nav__mobile" role="dialog" aria-label="Mobile section navigation">
